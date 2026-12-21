@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/NexusBridge.Abstractions/NexusBridge.Abstractions.csproj" />
+    <Project Path="src/NexusBridge.Core/NexusBridge.Core.csproj" />
+    <Project Path="src/NexusBridge.Infrastructure/NexusBridge.Infrastructure.csproj" />
+    <Project Path="src/NexusBridge.Desktop/NexusBridge.Desktop.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/NexusBridge.Tests/NexusBridge.Tests.csproj" />
+    <Project Path="tests/NexusBridge.TestWorker/NexusBridge.TestWorker.csproj" />
+  </Folder>
+</Solution>

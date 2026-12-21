@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../NexusBridge.Abstractions/NexusBridge.Abstractions.csproj" />
+  </ItemGroup>
+</Project>

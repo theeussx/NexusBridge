@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../NexusBridge.Core/NexusBridge.Core.csproj" />
+    <ProjectReference Include="../NexusBridge.Infrastructure/NexusBridge.Infrastructure.csproj" />
+    <None Include="../../docs/licenses/Google.Protobuf-LICENSE.txt" Link="licenses/Google.Protobuf-LICENSE.txt"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="CopyRuntimePackNotices" AfterTargets="Publish" Condition="'$(SelfContained)' == 'true'">
+    <Copy SourceFiles="%(ResolvedRuntimePack.PackageDirectory)/LICENSE.TXT"
+          DestinationFolder="$(PublishDir)licenses/%(ResolvedRuntimePack.NuGetPackageId)"
+          Condition="Exists('%(ResolvedRuntimePack.PackageDirectory)/LICENSE.TXT')" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="%(ResolvedRuntimePack.PackageDirectory)/LICENSE"
+          DestinationFolder="$(PublishDir)licenses/%(ResolvedRuntimePack.NuGetPackageId)"
+          Condition="Exists('%(ResolvedRuntimePack.PackageDirectory)/LICENSE')" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="%(ResolvedRuntimePack.PackageDirectory)/THIRD-PARTY-NOTICES.TXT"
+          DestinationFolder="$(PublishDir)licenses/%(ResolvedRuntimePack.NuGetPackageId)"
+          Condition="Exists('%(ResolvedRuntimePack.PackageDirectory)/THIRD-PARTY-NOTICES.TXT')" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

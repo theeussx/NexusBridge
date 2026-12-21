@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="Google.Protobuf" Version="3.37.0" />
+    <ProjectReference Include="../NexusBridge.Abstractions/NexusBridge.Abstractions.csproj" />
+    <ProjectReference Include="../NexusBridge.Core/NexusBridge.Core.csproj" />
+  </ItemGroup>
+</Project>
