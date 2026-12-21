@@ -1,0 +1,10 @@
+.vs/
+**/bin/
+**/obj/
+TestResults/
+*.user
+
+# Clones locais usados na auditoria da Fase 0
+/DDisplay/
+/plugcam/
+/usethatscreen/
