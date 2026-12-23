@@ -1,0 +1,14 @@
+{
+  "clipboard-win-5.4.3": ["clipboard-win-5.4.3"],
+  "ecolor-0.31.1": ["egui-0.31.1"],
+  "eframe-0.31.1": ["egui-0.31.1"],
+  "egui-0.31.1": ["egui-0.31.1"],
+  "egui-winit-0.31.1": ["egui-0.31.1"],
+  "egui_glow-0.31.1": ["egui-0.31.1"],
+  "emath-0.31.1": ["egui-0.31.1"],
+  "epaint-0.31.1": ["egui-0.31.1"],
+  "epaint_default_fonts-0.31.1": ["egui-0.31.1", "epaint-fonts-0.31.1"],
+  "gl_generator-0.14.0": ["gl_generator-0.14.0"],
+  "khronos_api-3.1.0": ["khronos_api-3.1.0"],
+  "profiling-1.0.18": ["profiling-1.0.18"]
+}

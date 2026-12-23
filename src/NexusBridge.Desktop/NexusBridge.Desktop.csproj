@@ -4,8 +4,14 @@
     <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
     <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
     <UseWPF>true</UseWPF>
+    <Product>Nexus Bridge</Product>
+    <AssemblyName>NexusBridge</AssemblyName>
+    <Version>0.3.2</Version>
+    <Description>Tela, câmera e microfone do Android no Windows</Description>
+    <ApplicationIcon>Assets/NexusBridge.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
+    <Resource Include="Assets/NexusBridge.ico;Assets/NexusBridge.png" />
     <ProjectReference Include="../NexusBridge.Core/NexusBridge.Core.csproj" />
     <ProjectReference Include="../NexusBridge.Infrastructure/NexusBridge.Infrastructure.csproj" />
     <None Include="../../docs/licenses/Google.Protobuf-LICENSE.txt" Link="licenses/Google.Protobuf-LICENSE.txt"

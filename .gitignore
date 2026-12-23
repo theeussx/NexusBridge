@@ -3,6 +3,20 @@
 **/obj/
 TestResults/
 *.user
+**/.gradle/
+**/target/
+/artifacts/
+local.properties
+key.properties
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.apk
+*.aab
 
 # Clones locais usados na auditoria da Fase 0
 /DDisplay/

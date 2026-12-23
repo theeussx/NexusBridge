@@ -29,6 +29,7 @@ public partial class MainWindow : Window
         _dashboard = new Dashboard(logPath);
         InitializeComponent();
         DataContext = _dashboard;
+        RefreshIdleMonitorControl();
         Closing += OnClosing;
         _timer.Tick += OnTick;
         _timer.Start();
@@ -47,10 +48,62 @@ public partial class MainWindow : Window
     private async void OnDisconnect(object sender, RoutedEventArgs e) =>
         await RunAsync(token => _session.DisconnectAsync(token));
 
-    private async void OnRetry(object sender, RoutedEventArgs e)
+    private async void OnStartDisplay(object sender, RoutedEventArgs e)
     {
-        if (sender is Button { Tag: EngineId engine })
-            await RunAsync(token => _session.RetryAsync(engine, token));
+        var audio = _dashboard.AudioEnabled;
+        var codec = (DisplayCodec)VideoCodec.SelectedIndex;
+        var matchResolution = MatchVirtualResolution.IsChecked == true;
+        var manageVirtualMonitor = ManageVirtualMonitor.IsChecked == true;
+        await RunAsync(token => _session.StartDisplayAsync(audio, token, codec, matchResolution, manageVirtualMonitor));
+    }
+
+    private async void OnStopDisplay(object sender, RoutedEventArgs e) =>
+        await RunAsync(token => _session.StopDisplayAsync(token));
+
+    private async void OnConfigureIdleMonitor(object sender, RoutedEventArgs e)
+    {
+        var detach = !_session.UsesSavedIdleMonitorConfiguration;
+        var message = detach
+            ? "Salvar no Windows a configuração que deixa o MttVDD dedicado desligado após reiniciar? A tela física permanece ativa. O Nexus reativa a saída virtual durante as próximas sessões de tela."
+            : "Salvar no Windows a configuração que mantém o MttVDD ligado mesmo com o Nexus fechado?";
+        if (MessageBox.Show(this, message, "Monitor virtual", MessageBoxButton.YesNo, MessageBoxImage.Question,
+            MessageBoxResult.No) != MessageBoxResult.Yes)
+            return;
+
+        await RunAsync(token => _session.ConfigureIdleVirtualMonitorAsync(detach, token));
+        RefreshIdleMonitorControl();
+    }
+
+    private void RefreshIdleMonitorControl()
+    {
+        var saved = _session.UsesSavedIdleMonitorConfiguration;
+        ManageVirtualMonitor.IsChecked = saved;
+        ConfigureIdleMonitor.Content = saved ? "Restaurar MttVDD ao iniciar o Windows" :
+            "Manter MttVDD desligado após reiniciar";
+    }
+
+    private async void OnCaptureToggle(object sender, RoutedEventArgs e)
+    {
+        if (sender is not Button { Tag: string action }) return;
+        var engine = action.StartsWith("camera", StringComparison.Ordinal) ? EngineId.Camera : EngineId.Audio;
+        var start = action.EndsWith("start", StringComparison.Ordinal);
+        var facing = CameraLens.SelectedIndex == 1 ? CameraFacing.Front : CameraFacing.Back;
+        var gain = _dashboard.Gain;
+        await RunAsync(token => _session.ChangeCaptureAsync(engine, start, facing, gain, token));
+    }
+
+    private async void OnMicGainChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
+    {
+        if (!IsLoaded || _closing) return;
+        var gain = (int)e.NewValue;
+        _dashboard.Gain = gain;
+        await _session.SetMicrophoneGainAsync(gain, _lifetime.Token);
+    }
+
+    private async void OnPairing(object sender, RoutedEventArgs e)
+    {
+        if (_dashboard.PairingCode is { } code && sender is Button button)
+            await RunAsync(token => _session.ConfirmPairingAsync(code, Equals(button.Tag, "confirm"), token));
     }
 
     private async void OnTick(object? sender, EventArgs e)
