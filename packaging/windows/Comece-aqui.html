@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Começar a usar o Nexus Bridge</title>
+<style>
+:root { color-scheme: dark; --bg:#10171d; --card:#182229; --ink:#f2f7f8; --muted:#b5c7cc; --edge:#34464e; --accent:#72eac4; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:1rem/1.55 "Segoe UI",system-ui,sans-serif; }
+main { width:min(100% - 2rem,54rem); margin:3rem auto; }
+header { display:flex; align-items:center; gap:1rem; margin-bottom:1.7rem; }
+img { width:3.5rem; height:3.5rem; }
+h1,h2,p { margin:0; }
+h1 { font-size:2rem; line-height:1.15; }
+h2 { font-size:1.22rem; }
+header p,footer { color:var(--muted); }
+section { padding:1.15rem 1.3rem; background:var(--card); border:1px solid var(--edge); border-radius:.8rem; margin:.75rem 0; }
+section p,li { margin-top:.55rem; }
+ol { padding-left:1.5rem; margin-bottom:0; }
+a { color:var(--accent); text-underline-offset:.15em; }
+a:focus-visible { outline:.13rem solid var(--accent); outline-offset:.3rem; border-radius:.15rem; }
+code { overflow-wrap:anywhere; font-size:.9em; }
+footer { margin-top:1.3rem; }
+</style>
+</head>
+<body>
+<main>
+<header><img src="NexusBridge.png" alt=""><div><h1>Nexus Bridge</h1><p>Tela, câmera e microfone do Android no Windows</p></div></header>
+<section>
+<h2>Conectar o telefone</h2>
+<ol>
+<li>Extraia o ZIP e abra <code>NexusBridge.exe</code>. O runtime e os motores já vêm na pasta.</li>
+<li>Se o Nexus informar que falta ADB, prepare o <a href="https://developer.android.com/studio/releases/platform-tools">Platform-Tools oficial</a> da revisão indicada no painel. Você pode extrair a pasta <code>platform-tools</code> ao lado do executável.</li>
+<li>Instale o APK do Nexus Bridge no telefone e abra o app. Se você também usa o Use That Screen original, pare o serviço dele antes de abrir o Nexus Bridge.</li>
+<li>Conecte um cabo de dados, autorize a depuração USB e clique em <strong>Detectar USB</strong> no PC. Escolha o telefone e clique em <strong>Conectar</strong>.</li>
+</ol>
+</section>
+<section>
+<h2>Tela estendida</h2>
+<p>Clique em <strong>Iniciar tela</strong> para espelhar. Para estender, instale um pacote assinado do <a href="https://github.com/VirtualDrivers/Virtual-Display-Driver/releases/tag/25.7.23">Virtual Display Driver</a>, confirme que o Windows exibe um segundo monitor e mantenha <strong>Espelhar a tela do PC</strong> desativado no Android.</p>
+<p>Se houver um único MttVDD dedicado ao Nexus e seu monitor físico for o principal, marque <strong>Configurações de vídeo → Desativar monitor virtual ao parar</strong>. Mantenha a opção marcada na próxima sessão para reativar a saída.</p>
+<p>Para que o MttVDD fique desligado também após reiniciar, pare a tela e confirme <strong>Manter MttVDD desligado após reiniciar</strong>. Use <strong>Restaurar MttVDD ao iniciar o Windows</strong> para desfazer.</p>
+</section>
+<section>
+<h2>Microfone e câmera</h2>
+<p>Instale o <a href="https://vb-audio.com/Cable/">VB-CABLE básico</a> se quiser usar o microfone do telefone. Ative o microfone no Nexus e selecione <strong>CABLE Output</strong> no programa que recebe o áudio.</p>
+<p>Se o pacote incluir <code>NexusCamera.dll</code>, abra um PowerShell x64 como administrador na pasta extraída e execute <code>.\workers\capture\Manage-NexusCamera.ps1 -Action Install -BuildDll .\workers\capture\NexusCamera.dll -Confirm</code>. Depois, selecione <strong>Nexus Bridge Camera</strong> no seu programa. Nas prévias com o filtro fornecido separadamente, siga o procedimento de build e registro da câmera na documentação do repositório.</p>
+</section>
+<footer>Os componentes opcionais do Windows pedem confirmação na instalação. Consulte os <a href="Licencas.txt">avisos de terceiros que acompanham o pacote</a>.</footer>
+</main>
+</body>
+</html>

@@ -5,12 +5,13 @@ using NexusBridge.Abstractions;
 
 namespace NexusBridge.Infrastructure;
 
-public enum ProcessKind { Probe, Worker, Service }
+public enum ProcessKind { Probe, Worker, Service, DisplaySession }
 
 public sealed record ProcessPlan(string Executable, IReadOnlyList<string> Arguments, ProcessKind Kind,
     TimeSpan StartupTimeout, TimeSpan StopTimeout, string? ExpectedOutput = null, string? StartMessage = null,
     IReadOnlyDictionary<string, string>? Environment = null, bool ExactOutput = false,
-    Func<CancellationToken, Task<AndroidDevice?>>? ReadDevice = null);
+    Func<CancellationToken, Task<AndroidDevice?>>? ReadDevice = null, DisplayProcessProtocol? DisplayProtocol = null,
+    Action<string>? ProbeOutput = null, bool LogProbeOutput = true, Func<string, bool>? WorkerOutput = null);
 
 public sealed record ProcessStatus(EngineState State, string Detail, int? Pid = null, int? ExitCode = null);
 
@@ -115,6 +116,44 @@ public sealed class ProcessSupervisor(IEventLog log) : IAsyncDisposable
         }
     }
 
+    public async Task ConfirmDisplayPairingAsync(string id, string code, bool matches, CancellationToken cancellationToken)
+    {
+        Run run;
+        lock (_sync)
+        {
+            if (!_runs.TryGetValue(id, out var current) || _statuses[id].State != EngineState.Connecting ||
+                current.Plan.DisplayProtocol?.TakePairingCode(code) != true)
+                throw new InvalidOperationException("O pedido de pareamento expirou.");
+            run = current;
+        }
+
+        using var deadline = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        deadline.CancelAfter(TimeSpan.FromSeconds(2));
+        try
+        {
+            await SendAsync(run, matches ? "confirm" : "reject", deadline.Token);
+            log.Write(LogLevel.Info, id, "pairing_answered",
+                matches ? "Usuário confirmou que os códigos coincidem." : "Usuário recusou o pareamento.");
+        }
+        catch (Exception exception) when (exception is IOException or InvalidOperationException or OperationCanceledException)
+        {
+            FailAndStop(id, run, "Não foi possível enviar a resposta de pareamento.");
+            throw;
+        }
+    }
+
+    public async Task SetCaptureGainAsync(string id, int gain, CancellationToken token)
+    {
+        Run? run;
+        lock (_sync)
+            _runs.TryGetValue(id, out run);
+        if (run?.Plan.WorkerOutput is null || gain is < 0 or > 200)
+            return;
+        using var deadline = CancellationTokenSource.CreateLinkedTokenSource(token);
+        deadline.CancelAfter(TimeSpan.FromSeconds(2));
+        await SendAsync(run, JsonSerializer.Serialize(new { protocol = 1, command = "gain", value = gain }), deadline.Token);
+    }
+
     public async ValueTask DisposeAsync()
     {
         string[] ids;
@@ -177,6 +216,8 @@ public sealed class ProcessSupervisor(IEventLog log) : IAsyncDisposable
         }
 
         var detail = "Processo saiu inesperadamente (código " + code + ").";
+        if (run.Plan.DisplayProtocol is { } display)
+            detail += " " + DisplayProcessProtocol.FailureHint(display.Snapshot().Client);
         if (run.LastError is { } stderr)
             detail += " " + stderr;
         return new ProcessStatus(EngineState.Failed, detail, ExitCode: code);
@@ -190,7 +231,8 @@ public sealed class ProcessSupervisor(IEventLog log) : IAsyncDisposable
         }
         catch (TimeoutException)
         {
-            FailAndStop(id, run, "Tempo limite atingido antes da confirmação do processo.");
+            FailAndStop(id, run, "Tempo limite atingido antes da confirmação do processo." +
+                (run.Plan.DisplayProtocol is { } display ? " " + DisplayProcessProtocol.FailureHint(display.Snapshot().Client) : ""));
         }
     }
 
@@ -210,12 +252,43 @@ public sealed class ProcessSupervisor(IEventLog log) : IAsyncDisposable
     {
         try
         {
-            while (await reader.ReadLineAsync(cancellationToken) is { } line)
+            while (await reader.ReadLineAsync(cancellationToken) is { } rawLine)
             {
+                string? line = rawLine;
+                var level = error ? LogLevel.Warning : LogLevel.Info;
+                var eventName = error ? "stderr" : "stdout";
+                if (run.Plan.DisplayProtocol is { } display && error)
+                {
+                    lock (_sync)
+                    {
+                        if (_statuses[id].State != EngineState.Stopping)
+                        {
+                            var (state, sanitized) = display.Observe(line);
+                            if (state is { } progress)
+                            {
+                                _statuses[id] = _statuses[id] with { State = progress, Detail = sanitized! };
+                                level = LogLevel.Info;
+                                eventName = progress == EngineState.Streaming ? "display_config" : "display_progress";
+                                if (progress == EngineState.Streaming)
+                                    run.Ready.TrySetResult(true);
+                            }
+                            line = sanitized;
+                        }
+                        else
+                        {
+                            // Once stopped, ignore late progress and keep only sanitized diagnostics.
+                            line = null;
+                        }
+                    }
+                    if (line is null)
+                        continue;
+                }
+
                 if (error && !string.IsNullOrWhiteSpace(line))
                 {
                     lock (_sync)
-                        run.LastError = line.Length <= 250 ? line : line[..250] + "…";
+                        if (run.Plan.DisplayProtocol is null || line.Contains(" WARN  ", StringComparison.Ordinal))
+                            run.LastError = line.Length <= 250 ? line : line[..250] + "…";
                 }
 
                 if (!error && run.Plan.ExpectedOutput is { } expected && (run.Plan.ExactOutput
@@ -226,11 +299,20 @@ public sealed class ProcessSupervisor(IEventLog log) : IAsyncDisposable
                         run.MatchedOutput = true;
                 }
 
+                if (!error)
+                {
+                    run.Plan.ProbeOutput?.Invoke(line);
+                    if (run.Plan.Kind == ProcessKind.Probe && !run.Plan.LogProbeOutput)
+                        continue;
+                    if (run.Plan.Kind == ProcessKind.Worker && run.Plan.WorkerOutput?.Invoke(line) == true)
+                        continue;
+                }
+
                 if (!error && run.Plan.Kind == ProcessKind.Worker &&
                     await ReadWorkerMessageAsync(id, run, line, cancellationToken))
                     continue;
 
-                log.Write(error ? LogLevel.Warning : LogLevel.Info, id, error ? "stderr" : "stdout", line);
+                log.Write(level, id, eventName, line);
             }
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
@@ -335,12 +417,13 @@ public sealed class ProcessSupervisor(IEventLog log) : IAsyncDisposable
 
     private async Task StopCoreAsync(string id, Run run)
     {
-        if (run.Plan.Kind == ProcessKind.Worker)
+        if (run.Plan.Kind is ProcessKind.Worker or ProcessKind.DisplaySession)
         {
             try
             {
                 using var deadline = new CancellationTokenSource(run.Plan.StopTimeout);
-                await SendAsync(run, """{"protocol":1,"command":"stop"}""", deadline.Token);
+                var command = run.Plan.Kind == ProcessKind.DisplaySession ? "stop" : """{"protocol":1,"command":"stop"}""";
+                await SendAsync(run, command, deadline.Token);
                 await run.Completion.Task.WaitAsync(deadline.Token);
                 return;
             }

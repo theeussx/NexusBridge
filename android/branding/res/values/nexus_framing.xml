@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pref_nexus_framing">Picture framing</string>
+    <string-array name="nexus_framing_entries">
+        <item>Fit the whole image</item>
+        <item>Fill the screen (crop edges)</item>
+        <item>Stretch without cropping</item>
+    </string-array>
+    <string-array name="nexus_framing_values" translatable="false">
+        <item>fit</item>
+        <item>fill</item>
+        <item>stretch</item>
+    </string-array>
+</resources>

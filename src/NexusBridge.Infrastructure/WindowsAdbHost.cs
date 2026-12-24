@@ -6,18 +6,28 @@ using NexusBridge.Core;
 
 namespace NexusBridge.Infrastructure;
 
-public sealed class WindowsAdbHost(ProcessSupervisor supervisor, IEventLog log,
-    string? configuredExecutable, string expectedRevision) : IAdbHost
+public sealed partial class WindowsAdbHost(ProcessSupervisor supervisor, IEventLog log,
+    string? configuredExecutable, string expectedRevision) : IAdbHost, IAdbForwardTransport, IScrcpyAdbTransport
 {
     private const string ServerId = "ADB servidor";
     private const int Port = 5037;
     private readonly AdbSocket _socket = new(Port);
     private string? _executable;
-    private int? _confirmedPid;
+    private volatile AdbServerIdentity? _confirmedServer;
+
+    public AdbServerIdentity ConfirmedServer
+    {
+        get
+        {
+            var expected = _confirmedServer ?? throw new InvalidOperationException("Servidor ADB ainda não confirmado.");
+            if (FindCompatibleListener(_executable!) != expected.Pid || ReadIdentity(expected.Pid) != expected)
+                throw new InvalidOperationException("O servidor ADB mudou. Use Detectar USB para verificar novamente.");
+            return expected;
+        }
+    }
 
     public async Task EnsureStartedAsync(CancellationToken cancellationToken)
     {
-        _confirmedPid = null;
         var executable = ResolveExecutable(configuredExecutable);
         var revision = await supervisor.Start("ADB versão", new ProcessPlan(executable, ["version"],
             ProcessKind.Probe, TimeSpan.FromSeconds(4), TimeSpan.Zero,
@@ -56,11 +66,13 @@ public sealed class WindowsAdbHost(ProcessSupervisor supervisor, IEventLog log,
                 }
             }
 
+            var identity = ReadIdentity(pid.Value)
+                ?? throw new InvalidOperationException("O PID do servidor ADB deixou de estar disponível.");
             var version = await _socket.ReadVersionAsync(cancellationToken);
-            if (version != "0029" || FindCompatibleListener(executable) != pid)
+            if (version != "0029" || FindCompatibleListener(executable) != pid || ReadIdentity(pid.Value) != identity)
                 throw new InvalidOperationException("A identidade ou versão de protocolo do servidor ADB mudou.");
 
-            _confirmedPid = pid;
+            _confirmedServer = identity;
             log.Write(LogLevel.Info, "ADB", "server_verified",
                 "Servidor em loopback confirmado. Platform-Tools " + expectedRevision + ", PID " + pid + ".");
         }
@@ -74,15 +86,60 @@ public sealed class WindowsAdbHost(ProcessSupervisor supervisor, IEventLog log,
 
     public async Task<IReadOnlyList<AndroidDevice>> ReadDevicesAsync(CancellationToken cancellationToken)
     {
-        var expected = _confirmedPid ?? throw new InvalidOperationException("Servidor ADB ainda não confirmado.");
-        if (FindCompatibleListener(_executable!) != expected)
-            throw new InvalidOperationException("O servidor ADB mudou. Use Detectar USB para verificar novamente.");
-
+        var expected = ConfirmedServer;
         var response = await _socket.ReadDevicesAsync(cancellationToken);
-        if (FindCompatibleListener(_executable!) != expected)
-            throw new InvalidOperationException("O servidor ADB mudou durante a consulta.");
-
+        VerifyServer(expected);
         return response;
+    }
+
+    public Task<string> CreateDisplayForwardAsync(AdbServerIdentity server, ulong transportId, CancellationToken token)
+    {
+        VerifyServer(server);
+        // Return the port before a second identity check so a successful mutation can be tracked.
+        return _socket.CreateDisplayForwardAsync(transportId, token);
+    }
+
+    public async Task<IReadOnlyList<AdbForwardMapping>> ReadForwardsAsync(AdbServerIdentity server, CancellationToken token)
+    {
+        VerifyServer(server);
+        var rows = await _socket.ReadForwardsAsync(token);
+        VerifyServer(server);
+        return rows;
+    }
+
+    public Task RemoveDisplayForwardAsync(AdbServerIdentity server, ulong transportId, ushort localPort, CancellationToken token)
+    {
+        VerifyServer(server);
+        return _socket.RemoveDisplayForwardAsync(transportId, localPort, token);
+    }
+
+    public void VerifyLoopbackListener(AdbServerIdentity server, ushort localPort)
+    {
+        VerifyServer(server);
+        var listeners = WindowsTcpListeners.Read().Where(listener => listener.Port == localPort).ToArray();
+        if (listeners.Length == 0 || listeners.Any(listener => listener.ProcessId != server.Pid ||
+            !IPAddress.IsLoopback(listener.Address)) ||
+            !listeners.Any(listener => listener.Address.Equals(IPAddress.Loopback)))
+            throw new InvalidOperationException("A porta encaminhada não está restrita ao loopback IPv4 do servidor ADB.");
+    }
+
+    private void VerifyServer(AdbServerIdentity server)
+    {
+        if (ConfirmedServer != server)
+            throw new InvalidOperationException("A identidade do servidor ADB da sessão mudou.");
+    }
+
+    private static AdbServerIdentity? ReadIdentity(int pid)
+    {
+        try
+        {
+            using var process = Process.GetProcessById(pid);
+            return new AdbServerIdentity(pid, process.StartTime.ToUniversalTime().Ticks);
+        }
+        catch (Exception exception) when (exception is ArgumentException or InvalidOperationException or Win32Exception)
+        {
+            return null;
+        }
     }
 
     public static string ResolveExecutable(string? configuredExecutable)

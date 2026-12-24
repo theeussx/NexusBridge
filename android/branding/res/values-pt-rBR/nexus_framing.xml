@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pref_nexus_framing">Ajuste da imagem</string>
+    <string-array name="nexus_framing_entries">
+        <item>Mostrar a imagem inteira</item>
+        <item>Preencher a tela (corta as bordas)</item>
+        <item>Esticar sem cortar</item>
+    </string-array>
+</resources>

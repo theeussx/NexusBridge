@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="nexus_icon_background">#203B3C</color>
+    <color name="nexus_surface">#F4F9F8</color>
+    <color name="nexus_surface_variant">#E2F1ED</color>
+    <color name="nexus_primary_container">#D0EFE4</color>
+    <color name="nexus_on_primary_container">#103B33</color>
+    <color name="nexus_on_primary">#FFFFFF</color>
+    <color name="nexus_on_surface">#172826</color>
+    <color name="nexus_on_surface_variant">#425752</color>
+    <color name="nexus_outline">#758A84</color>
+</resources>

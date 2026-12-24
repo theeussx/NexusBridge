@@ -1,0 +1,142 @@
+diff --git a/windows/src/main.rs b/windows/src/main.rs
+index 52d856f..6b8a443 100644
+--- a/windows/src/main.rs
++++ b/windows/src/main.rs
+@@ -113,7 +113,63 @@ fn prompt() -> session::SasPrompt {
+     })
+ }
+
++fn nexus_prompt(handle: SessionHandle) -> session::SasPrompt {
++    let (tx, rx) = std::sync::mpsc::channel();
++    std::thread::spawn(move || {
++        use std::io::BufRead;
++        for line in std::io::stdin().lock().lines() {
++            match line.as_deref() {
++                Ok("confirm") => { let _ = tx.send(true); }
++                Ok("reject") => { let _ = tx.send(false); }
++                Ok("stop") | Err(_) => break,
++                _ => {}
++            }
++        }
++        handle.stop(bye::SHUTDOWN);
++    });
++    let rx = std::sync::Mutex::new(rx);
++    Arc::new(move |_| rx.lock().unwrap().recv().unwrap_or(false))
++}
++
++#[cfg(windows)]
++fn nexus_monitors() -> anyhow::Result<bool> {
++    println!("nexus-display-control=1");
++    println!("nexus-display-auto-mode=1");
++    println!("nexus-display-vdd-lease=1");
++    println!("nexus-display-vdd-idle=1");
++    for monitor in usethatscreen::win::monitors::list()? {
++        println!("nexus-monitor virtual={}", monitor.virtual_display);
++        println!("nexus-monitor-layout {monitor}");
++    }
++    Ok(true)
++}
++
++#[cfg(windows)]
++fn nexus_vdd_owner() -> Option<String> {
++    (std::env::var("USETHATSCREEN_NEXUS").as_deref() == Ok("1"))
++        .then(|| std::env::var("USETHATSCREEN_NEXUS_VDD_SESSION").ok())
++        .flatten()
++        .filter(|owner| !owner.is_empty())
++}
++
+ fn run_session(addr: std::net::SocketAddr, o: &Opts) -> anyhow::Result<bool> {
++    #[cfg(windows)]
++    if let Some(owner) = nexus_vdd_owner() {
++        if o.monitor.is_some() || o.test_source || std::env::var_os("USETHATSCREEN_STORE").is_none() {
++            bail!("A sessão MttVDD exige armazenamento Nexus e seleção automática de tela.");
++        }
++        let store = PairingStore::default_path();
++        let lease = usethatscreen::win::nexus_vdd::Lease::claim(&store, &owner)?;
++        let result = run_session_inner(addr, o);
++        if let Err(error) = lease.release() {
++            eprintln!("nexus-vdd cleanup failed: {error:#}");
++        }
++        return result;
++    }
++    run_session_inner(addr, o)
++}
++
++fn run_session_inner(addr: std::net::SocketAddr, o: &Opts) -> anyhow::Result<bool> {
+     let mut store = PairingStore::open(PairingStore::default_path())?;
+     let mut platform = make_platform(o)?;
+     let cfg = SessionConfig {
+@@ -133,7 +189,12 @@ fn run_session(addr: std::net::SocketAddr, o: &Opts) -> anyhow::Result<bool> {
+         }
+         h.stop(bye::SHUTDOWN);
+     })?;
+-    let summary = session::run(addr, &mut store, platform.as_mut(), &cfg, prompt(), &handle)?;
++    let ask = if std::env::var_os("USETHATSCREEN_NEXUS").as_deref() == Some(std::ffi::OsStr::new("1")) {
++        nexus_prompt(handle.clone())
++    } else {
++        prompt()
++    };
++    let summary = session::run(addr, &mut store, platform.as_mut(), &cfg, ask, &handle)?;
+     Ok(summary.error.is_none())
+ }
+
+@@ -197,6 +258,34 @@ fn main() {
+     let command = args.first().cloned().unwrap_or_default();
+     let result = parse(args.get(1..).unwrap_or_default()).and_then(|o| match command.as_str() {
+         "list" => list(&o).map(|_| true),
++        #[cfg(windows)]
++        "nexus-monitors" => nexus_monitors(),
++        #[cfg(windows)]
++        "nexus-vdd-release" => {
++            let owner = nexus_vdd_owner().ok_or_else(|| anyhow!("Sessão MttVDD ausente."))?;
++            if std::env::var_os("USETHATSCREEN_STORE").is_none() {
++                bail!("Armazenamento Nexus ausente.");
++            }
++            usethatscreen::win::nexus_vdd::Lease::recover(&PairingStore::default_path(), &owner)?;
++            println!("nexus-vdd release complete");
++            Ok(true)
++        }
++        #[cfg(windows)]
++        "nexus-vdd-idle" => {
++            if std::env::var("USETHATSCREEN_NEXUS").as_deref() != Ok("1")
++                || std::env::var_os("USETHATSCREEN_STORE").is_none()
++            {
++                bail!("Armazenamento Nexus ausente.");
++            }
++            let detach = match o.positional.as_slice() {
++                [mode] if mode == "detach" => true,
++                [mode] if mode == "restore" => false,
++                _ => bail!("Use nexus-vdd-idle detach ou nexus-vdd-idle restore."),
++            };
++            usethatscreen::win::nexus_vdd::Lease::configure_idle(&PairingStore::default_path(), detach)?;
++            println!("nexus-vdd idle configuration saved");
++            Ok(true)
++        }
+         "connect" => {
+             let target = o
+                 .positional
+diff --git a/windows/src/win/mod.rs b/windows/src/win/mod.rs
+index 7963d6b..56dbe23 100644
+--- a/windows/src/win/mod.rs
++++ b/windows/src/win/mod.rs
+@@ -7,6 +7,7 @@ pub mod clipboard;
+ pub mod encoder;
+ pub mod input;
+ pub mod monitors;
++pub mod nexus_vdd;
+ pub mod platform;
+
+ pub use platform::WinPlatform;
+diff --git a/windows/src/win/platform.rs b/windows/src/win/platform.rs
+index e21472d..d2c5330 100644
+--- a/windows/src/win/platform.rs
++++ b/windows/src/win/platform.rs
+@@ -134,6 +134,8 @@ impl Platform for WinPlatform {
+         let (mut w, mut h) = (plan.width, plan.height);
+         // Keep the user's mode on rotated displays. Driver modes can reset the orientation.
+         if extend
++            && (std::env::var_os("USETHATSCREEN_NEXUS").as_deref() != Some(std::ffi::OsStr::new("1"))
++                || std::env::var_os("USETHATSCREEN_NEXUS_MATCH_RESOLUTION").as_deref() == Some(std::ffi::OsStr::new("1")))
+             && m.rotation.0 <= DXGI_MODE_ROTATION_IDENTITY.0
+             && m.rect.w >= m.rect.h
+             && (m.rect.w as u32, m.rect.h as u32) != (w, h)

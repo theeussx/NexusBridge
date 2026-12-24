@@ -3,12 +3,13 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              ShutdownMode="OnMainWindowClose">
     <Application.Resources>
-        <SolidColorBrush x:Key="Canvas" Color="#101419" />
-        <SolidColorBrush x:Key="Panel" Color="#191F26" />
-        <SolidColorBrush x:Key="Border" Color="#34404B" />
-        <SolidColorBrush x:Key="Ink" Color="#EFF3F6" />
-        <SolidColorBrush x:Key="Muted" Color="#BAC6D2" />
-        <SolidColorBrush x:Key="Accent" Color="#82DCC9" />
+        <SolidColorBrush x:Key="Canvas" Color="#10171D" />
+        <SolidColorBrush x:Key="Panel" Color="#182229" />
+        <SolidColorBrush x:Key="FeaturedPanel" Color="#192B2D" />
+        <SolidColorBrush x:Key="Border" Color="#34464E" />
+        <SolidColorBrush x:Key="Ink" Color="#F2F7F8" />
+        <SolidColorBrush x:Key="Muted" Color="#B5C7CC" />
+        <SolidColorBrush x:Key="Accent" Color="#72EAC4" />
         <SolidColorBrush x:Key="Warning" Color="#F4CA83" />
         <SolidColorBrush x:Key="Error" Color="#FFA9A9" />
         <Style TargetType="TextBlock">
@@ -18,11 +19,11 @@
             <Setter Property="Background" Value="{StaticResource Panel}" />
             <Setter Property="BorderBrush" Value="{StaticResource Border}" />
             <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="CornerRadius" Value="8" />
-            <Setter Property="Padding" Value="18" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="16,13" />
         </Style>
         <Style TargetType="Button">
-            <Setter Property="Background" Value="#26323C" />
+            <Setter Property="Background" Value="#26383F" />
             <Setter Property="Foreground" Value="{StaticResource Ink}" />
             <Setter Property="BorderBrush" Value="{StaticResource Border}" />
             <Setter Property="BorderThickness" Value="1" />
@@ -32,7 +33,7 @@
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
                         <Border x:Name="Edge" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="5">
+                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="7">
                             <ContentPresenter Margin="{TemplateBinding Padding}" VerticalAlignment="Center" HorizontalAlignment="Center" />
                         </Border>
                         <ControlTemplate.Triggers>
@@ -57,7 +58,7 @@
         </Style>
         <Style x:Key="Primary" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
             <Setter Property="Background" Value="{StaticResource Accent}" />
-            <Setter Property="Foreground" Value="#132523" />
+            <Setter Property="Foreground" Value="#102921" />
             <Setter Property="FontWeight" Value="SemiBold" />
         </Style>
         <Style x:Key="DevicePickerStyle" TargetType="ComboBox">

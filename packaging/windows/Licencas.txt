@@ -1,0 +1,25 @@
+Nexus Bridge — avisos de terceiros no pacote Windows
+
+Use That Screen (MIT), commit efb0a9dd5ffeceb108d8faa6efd2d60c3e54d45b
+  Aviso: workers/display/UseThatScreen-MIT.txt
+  Inventário, lockfile e textos Cargo: workers/display/licenses/
+  Fonte: https://github.com/efekurucay/usethatscreen/tree/efb0a9dd5ffeceb108d8faa6efd2d60c3e54d45b
+
+Plugcam (Apache-2.0), commit 7443fd4cdd13c04221c9e6563748df08b02dddee
+  Aviso: workers/capture/licenses/Plugcam-LICENSE.txt
+  Inventário, lockfile e demais avisos: workers/capture/licenses/
+  Fonte: https://github.com/Qwinty/plugcam/tree/7443fd4cdd13c04221c9e6563748df08b02dddee
+
+scrcpy-server 4.1 (Apache-2.0)
+  Aviso: workers/capture/licenses/scrcpy-LICENSE.txt
+  Fonte: https://github.com/Genymobile/scrcpy/tree/v4.1
+
+Runtime .NET, WPF e Google.Protobuf
+  Avisos do runtime e das bibliotecas: licenses/
+
+Softcam (MIT)
+  Aviso: workers/capture/licenses/softcam-LICENSE.txt
+  A DLL DirectShow está disponível apenas nos pacotes de laboratório que a identifiquem.
+  Fonte: https://github.com/tshino/softcam
+
+Platform-Tools, MttVDD e VB-CABLE vêm dos seus fornecedores, conforme Comece-aqui.html.
