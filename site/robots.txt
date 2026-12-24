@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+# Ao definir o domínio público, adicione a linha do sitemap com a URL absoluta:
+# Sitemap: https://SEU-DOMINIO/sitemap.xml

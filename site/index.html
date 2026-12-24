@@ -3,26 +3,52 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0a0e18">
-  <meta name="description" content="Use seu Android como tela, monitor estendido, câmera e microfone para o Windows. Experimente a prévia técnica do Nexus Bridge por USB.">
+  <meta name="theme-color" content="#080d18">
+  <title>Nexus Bridge — Seu Android como extensão do Windows</title>
+  <meta name="description" content="Transforme seu Android em uma extensão do Windows. Utilize tela, monitor estendido, câmera e microfone por meio de uma conexão USB.">
+  <meta name="robots" content="index, follow">
+  <!-- TODO: ao definir o domínio público, descomentar e ajustar canonical/og:url (ver site/README.md). -->
+  <!-- <link rel="canonical" href="https://SEU-DOMINIO/"> -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Nexus Bridge">
-  <meta property="og:title" content="Nexus Bridge · Seu Android, conectado ao Windows">
-  <meta property="og:description" content="Use seu Android como tela, monitor estendido, câmera e microfone para o Windows. Experimente a prévia técnica do Nexus Bridge por USB.">
-  <meta property="og:image" content="https://raw.githubusercontent.com/theeussx/NexusBridge/release/preparacao-publica-0.3.2/src/NexusBridge.Desktop/Assets/NexusBridge.png">
-  <meta property="og:image:alt" content="Símbolo do Nexus Bridge">
-  <meta property="og:image:width" content="256">
-  <meta property="og:image:height" content="256">
-  <meta name="twitter:card" content="summary">
-  <title>Nexus Bridge · Seu Android, conectado ao Windows</title>
-  <link rel="icon" href="assets/nexus-bridge.png" type="image/png">
+  <meta property="og:title" content="Nexus Bridge — Seu Android como extensão do Windows">
+  <meta property="og:description" content="Transforme seu Android em uma extensão do Windows. Utilize tela, monitor estendido, câmera e microfone por meio de uma conexão USB.">
+  <meta property="og:image" content="assets/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Nexus Bridge: computador Windows conectado por USB a um telefone Android, com tela, monitor estendido, câmera e microfone.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Nexus Bridge — Seu Android como extensão do Windows">
+  <meta name="twitter:description" content="Transforme seu Android em uma extensão do Windows. Utilize tela, monitor estendido, câmera e microfone por meio de uma conexão USB.">
+  <meta name="twitter:image" content="assets/og-image.png">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/nexus-bridge.png" type="image/png" sizes="128x128">
+  <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <script src="site-config.js"></script>
   <script src="site.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Nexus Bridge",
+    "description": "Aplicativo Windows que usa um dispositivo Android conectado por USB como tela, monitor estendido, câmera e microfone.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Windows 10 x64 (validado em Windows 10 Pro 22H2 x64), Android 7.1 ou superior",
+    "softwareVersion": "0.3.2-preview",
+    "url": "https://github.com/theeussx/NexusBridge/releases/tag/v0.3.2-preview",
+    "downloadUrl": "https://github.com/theeussx/NexusBridge/releases/download/v0.3.2-preview/NexusBridge-Windows-x64-preview.zip",
+    "isAccessibleForFree": true,
+    "author": { "@type": "Organization", "name": "Nexus Bridge", "url": "https://github.com/theeussx/NexusBridge" }
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
   <header class="site-header">
     <div class="container header-inner">
       <a href="#inicio" class="brand" aria-label="Nexus Bridge, início"><span class="brand-mark"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#mark"></use></svg></span><span>Nexus<span class="brand-bridge"> Bridge</span></span></a>
@@ -33,24 +59,26 @@
         <a href="#compatibilidade">Compatibilidade</a>
         <a href="#documentacao">Documentação</a>
       </nav>
-      <a class="button button-header" href="https://github.com/theeussx/NexusBridge/releases/download/v0.3.2-preview/NexusBridge-Windows-x64-preview.zip"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#download"></use></svg><span>Baixar a prévia</span></a>
+      <a class="button button-header" data-link="download-windows" href="https://github.com/theeussx/NexusBridge/releases/tag/v0.3.2-preview"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#download"></use></svg><span>Baixar a prévia</span></a>
     </div>
   </header>
 
   <main id="conteudo" tabindex="-1">
+    <!-- Hero -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <a class="version-link" href="https://github.com/theeussx/NexusBridge/releases/tag/v0.3.2-preview"><span class="status-dot"></span>v0.3.2-preview <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#external"></use></svg></a>
+          <a class="version-link" data-link="release" href="https://github.com/theeussx/NexusBridge/releases/tag/v0.3.2-preview"><span class="status-dot"></span><span data-version>v0.3.2-preview</span><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#external"></use></svg></a>
           <h1 id="hero-title">Transforme seu Android em uma <span>extensão do Windows.</span></h1>
           <p>Use seu celular como tela, monitor estendido, câmera e microfone — conectado ao PC por USB e controlado por um único painel.</p>
           <div class="actions">
-            <a class="button button-primary" href="https://github.com/theeussx/NexusBridge/releases/download/v0.3.2-preview/NexusBridge-Windows-x64-preview.zip"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#download"></use></svg><span>Baixar a prévia</span></a>
+            <a class="button button-primary" data-link="download-windows" href="https://github.com/theeussx/NexusBridge/releases/tag/v0.3.2-preview"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#download"></use></svg><span>Baixar a prévia</span></a>
             <a class="button button-secondary" href="#instalacao"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#right"></use></svg><span>Ver como instalar</span></a>
           </div>
+          <p class="hero-note">Software local para Windows. A conexão com o Android é feita por cabo USB de dados, sem conta e sem nuvem.</p>
         </div>
         <figure class="hero-figure">
-          <img src="assets/bridge.svg" width="640" height="475" alt="Notebook Windows ligado por um cabo USB de dados a um telefone Android. Quatro linhas saem do telefone para os recursos abaixo." fetchpriority="high">
+          <img src="assets/bridge.svg" width="640" height="470" alt="Computador Windows com o painel Nexus Bridge aberto, ligado por um cabo USB de dados a um telefone Android que mostra a tela do PC espelhada. Quatro fluxos saem do telefone: tela, monitor estendido, câmera e microfone." fetchpriority="high">
           <figcaption>
             <ul class="hero-labels">
               <li class="screen"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#screen"></use></svg><span>Tela</span></li>
@@ -71,137 +99,283 @@
       </div>
     </section>
 
-    <section id="recursos" class="section container" aria-labelledby="features-title">
-      <header class="section-heading"><h2 id="features-title">Um telefone, quatro possibilidades.</h2><p>Estenda a área de trabalho ou use os sensores do Android em aplicativos Windows compatíveis.</p></header>
-      <div class="feature-grid">
-          <article class="feature-card screen" data-reveal>
-            <div class="feature-visual" aria-hidden="true"><span class="feature-glyph"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#screen"></use></svg></span><span class="feature-axis"></span></div>
-            <div class="feature-copy">
-              <h3>Tela do PC</h3>
-              <p>Veja a área de trabalho do Windows no Android e ajuste o enquadramento da imagem.</p>
-              <span class="requirement"><span></span>Android 7.1+</span>
-            </div>
-          </article>
-          <article class="feature-card extend" data-reveal>
-            <div class="feature-visual" aria-hidden="true"><span class="feature-glyph"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#extend"></use></svg></span><span class="feature-axis"></span></div>
-            <div class="feature-copy">
-              <h3>Monitor estendido</h3>
-              <p>Amplie sua área de trabalho usando o telefone como uma tela adicional.</p>
-              <span class="requirement"><span></span>Requer MttVDD</span>
-            </div>
-          </article>
-          <article class="feature-card camera" data-reveal>
-            <div class="feature-visual" aria-hidden="true"><span class="feature-glyph"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#camera"></use></svg></span><span class="feature-axis"></span></div>
-            <div class="feature-copy">
-              <h3>Câmera do Android</h3>
-              <p>Use a câmera frontal ou traseira do celular em aplicativos Windows compatíveis.</p>
-              <span class="requirement"><span></span>Android 12+ · DirectShow x64</span>
-            </div>
-          </article>
-          <article class="feature-card mic" data-reveal>
-            <div class="feature-visual" aria-hidden="true"><span class="feature-glyph"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#mic"></use></svg></span><span class="feature-axis"></span></div>
-            <div class="feature-copy">
-              <h3>Microfone do Android</h3>
-              <p>Capture o áudio do telefone e encaminhe-o para aplicativos do Windows.</p>
-              <span class="requirement"><span></span>Android 11+ · VB-CABLE</span>
-            </div>
-          </article>
+    <!-- Visão geral -->
+    <section class="section container overview" aria-labelledby="overview-title">
+      <div class="overview-copy">
+        <p class="eyebrow">Visão geral</p>
+        <h2 id="overview-title">Um único painel. Novas possibilidades para seu Android.</h2>
+        <p>O Nexus Bridge é um aplicativo Windows que se comunica com o telefone por um cabo USB de dados. No painel, você detecta o aparelho, estabelece a conexão e inicia somente o recurso de que precisa: a tela do PC no Android, um monitor estendido, a câmera ou o microfone como periférico do Windows.</p>
+        <p>Os fluxos são separados e sob seu controle. A sessão de tela pode enviar também o áudio de reprodução do PC para o telefone; câmera e microfone começam desligados e são ativados manualmente, um de cada vez ou em conjunto.</p>
+        <ul class="overview-points">
+          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#usb"></use></svg><span><strong>USB como transporte</strong><small>Detecção e autorização do aparelho pelo ADB, com encaminhamentos locais por sessão.</small></span></li>
+          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#screen"></use></svg><span><strong>Do Windows para o Android</strong><small>Tela espelhada ou monitor estendido, com áudio do PC negociado na sessão de tela.</small></span></li>
+          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#camera"></use></svg><span><strong>Do Android para o Windows</strong><small>Câmera DirectShow e microfone via VB-CABLE, quando os componentes estão instalados.</small></span></li>
+        </ul>
       </div>
+      <figure class="overview-figure" data-reveal>
+        <img src="assets/overview.svg" width="600" height="400" alt="" aria-hidden="true" loading="lazy">
+        <figcaption>
+          <span><i class="dot dot-screen" aria-hidden="true"></i>Windows → Android: tela e áudio do PC</span>
+          <span><i class="dot dot-extend" aria-hidden="true"></i>Android → Windows: câmera e microfone</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- Recursos -->
+    <section id="recursos" class="section container" aria-labelledby="features-title">
+      <header class="section-heading">
+        <p class="eyebrow">Recursos</p>
+        <h2 id="features-title">Um telefone, quatro possibilidades.</h2>
+        <p>Cada recurso é apresentado com seus requisitos. Alguns dependem de drivers e componentes externos, configurados uma única vez no Windows.</p>
+      </header>
+
+      <article class="feature-row screen" data-reveal>
+        <figure class="feature-media"><img src="assets/feature-tela.svg" width="600" height="380" alt="" aria-hidden="true" loading="lazy"></figure>
+        <div class="feature-copy">
+          <p class="feature-eyebrow"><span>01</span> Tela</p>
+          <h3>Veja seu Windows no Android.</h3>
+          <p>Veja a área de trabalho do Windows no Android e ajuste o enquadramento da imagem. No cliente Android, escolha preservar o quadro inteiro, preencher a tela com recorte ou esticar a imagem às proporções do aparelho.</p>
+          <ul class="requirements-list">
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#check"></use></svg>Android 7.1 ou superior</li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#check"></use></svg>Cliente Nexus Bridge instalado e aberto no telefone</li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#check"></use></svg>Cabo USB de dados e depuração autorizada</li>
+          </ul>
+          <div class="feature-meta">
+            <span class="chip chip-preview"><span class="status-dot"></span>Prévia técnica</span>
+            <a class="text-link" href="https://github.com/theeussx/NexusBridge/blob/release/preparacao-publica-0.3.2/docs/ANDROID_CLIENT_SETUP.md">Guia do cliente Android <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#external"></use></svg></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="feature-row extend" data-reveal>
+        <figure class="feature-media"><img src="assets/feature-estendido.svg" width="600" height="380" alt="" aria-hidden="true" loading="lazy"></figure>
+        <div class="feature-copy">
+          <p class="feature-eyebrow"><span>02</span> Monitor estendido</p>
+          <h3>Amplie sua área de trabalho.</h3>
+          <p>Amplie sua área de trabalho usando o telefone como uma tela adicional. A saída virtual MttVDD é configurada para estender o vídeo no Windows, e a imagem atravessa a borda da tela principal para o Android.</p>
+          <ul class="requirements-list">
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#check"></use></svg>Todos os requisitos da tela espelhada</li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#check"></use></svg>Virtual Display Driver (MttVDD) instalado separadamente</li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#check"></use></svg>Configuração de saída virtual para estender no Windows</li>
+          </ul>
+          <div class="feature-meta">
+            <span class="chip chip-preview"><span class="status-dot"></span>Prévia técnica</span>
+            <a class="text-link" href="https://github.com/theeussx/NexusBridge/blob/release/preparacao-publica-0.3.2/docs/architecture/DISPLAY_ENGINE_INTEGRATION.md">Como funciona a tela estendida <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#external"></use></svg></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="feature-row camera" data-reveal>
+        <figure class="feature-media"><img src="assets/feature-camera.svg" width="600" height="380" alt="" aria-hidden="true" loading="lazy"></figure>
+        <div class="feature-copy">
+          <p class="feature-eyebrow"><span>03</span> Câmera do Android</p>
+          <h3>Sua câmera Android no Windows.</h3>
+          <p>Use a câmera frontal ou traseira do celular em aplicativos Windows compatíveis. A lente é selecionada no painel do Nexus Bridge antes de ativar a captura, e o vídeo aparece como câmera DirectShow no aplicativo consumidor.</p>
+          <ul class="requirements-list">
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#check"></use></svg>Android 12 ou superior</li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#check"></use></svg>Filtro Nexus Bridge Camera (DirectShow x64), instalado à parte</li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#check"></use></svg>Aplicativo Windows compatível com DirectShow x64</li>
+          </ul>
+          <div class="feature-meta">
+            <span class="chip chip-preview"><span class="status-dot"></span>Prévia técnica</span>
+            <span class="chip chip-note">DLL fora do ZIP desta prévia</span>
+          </div>
+          <a class="text-link" href="https://github.com/theeussx/NexusBridge/blob/release/preparacao-publica-0.3.2/docs/CAMERA_SETUP.md">Guia de configuração da câmera <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#external"></use></svg></a>
+        </div>
+      </article>
+
+      <article class="feature-row mic" data-reveal>
+        <figure class="feature-media"><img src="assets/feature-microfone.svg" width="600" height="380" alt="" aria-hidden="true" loading="lazy"></figure>
+        <div class="feature-copy">
+          <p class="feature-eyebrow"><span>04</span> Microfone do Android</p>
+          <h3>Use seu telefone como microfone.</h3>
+          <p>Capture o áudio do telefone e encaminhe-o para aplicativos do Windows. O painel mostra o nível de entrada e permite ajustar o ganho; no aplicativo que recebe o áudio, selecione <strong>CABLE Output</strong> como fonte.</p>
+          <ul class="requirements-list">
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#check"></use></svg>Android 11 ou superior</li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#check"></use></svg>VB-CABLE instalado separadamente</li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#check"></use></svg>CABLE Output selecionado no aplicativo consumidor</li>
+          </ul>
+          <div class="feature-meta">
+            <span class="chip chip-preview"><span class="status-dot"></span>Prévia técnica</span>
+            <a class="text-link" href="https://github.com/theeussx/NexusBridge/blob/release/preparacao-publica-0.3.2/docs/MICROPHONE_SETUP.md">Guia do microfone VB-CABLE <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#external"></use></svg></a>
+          </div>
+        </div>
+      </article>
+
       <aside class="audio-note">
         <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#sound"></use></svg>
-        <p><strong>Áudio do PC para o Android.</strong> Na sessão de tela, habilite a opção de áudio no painel. A reprodução depende da negociação de áudio com o cliente Android.</p>
+        <p><strong>Áudio do PC para o Android.</strong> Na sessão de tela, habilite a opção de áudio no painel. A reprodução no telefone depende da negociação de áudio com o cliente Android.</p>
       </aside>
     </section>
 
+    <!-- Painel / demonstração -->
     <section class="section dashboard-section" aria-labelledby="dashboard-title">
       <div class="container dashboard-layout">
         <div class="dashboard-copy">
-          <header class="section-heading"><h2 id="dashboard-title">Controle tudo em um lugar.</h2><p>No painel do Nexus Bridge, selecione o Android, inicie a sessão de tela e acompanhe o estado da câmera, do microfone e do USB.</p></header>
+          <header class="section-heading">
+            <p class="eyebrow">Aplicativo Windows</p>
+            <h2 id="dashboard-title">Controle tudo em um único lugar.</h2>
+            <p>No painel do Nexus Bridge, selecione o Android, inicie a sessão de tela e acompanhe o estado da câmera, do microfone e do USB.</p>
+          </header>
           <ul class="dashboard-points">
-            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#usb"></use></svg><span><strong>Dispositivo por USB</strong><small>Descoberta, seleção e estado da conexão.</small></span></li>
-            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#screen"></use></svg><span><strong>Controle da sessão</strong><small>Tela do PC, configuração de vídeo e áudio.</small></span></li>
-            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#terminal"></use></svg><span><strong>Diagnóstico integrado</strong><small>Mensagens de atividade para investigar falhas.</small></span></li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#usb"></use></svg><span><strong>Dispositivo por USB</strong><small>Detectar USB, seleção do aparelho e estado da conexão ADB.</small></span></li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#screen"></use></svg><span><strong>Sessão de tela</strong><small>Espelhamento ou monitor virtual, com áudio do PC negociável.</small></span></li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#camera"></use></svg><span><strong>Câmera e microfone sob demanda</strong><small>Começam desligados. Ative a lente ou o microfone quando precisar.</small></span></li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#terminal"></use></svg><span><strong>Diagnóstico integrado</strong><small>Encaminhamentos, sessões e registro de atividade para investigar falhas.</small></span></li>
           </ul>
         </div>
         <figure class="dashboard-demo" data-reveal>
-          <div class="desktop-window">
-            <div class="window-bar">
+          <div class="desktop-window" role="img" aria-label="Representação do painel Nexus Bridge: dispositivo Android conectado por USB, sessão de tela em espelhamento com áudio negociado, câmera inativa, microfone ativo com medidor de nível e registro de diagnóstico.">
+            <div class="window-bar" aria-hidden="true">
               <span class="window-brand"><img src="assets/nexus-bridge.png" alt="" width="19" height="19">Nexus Bridge</span>
-              <span class="window-controls" aria-hidden="true"><span>−</span><span>□</span><span>×</span></span>
+              <span class="window-controls"><span>−</span><span>□</span><span>×</span></span>
             </div>
-            <div class="window-body">
-              <div class="window-heading"><div><strong>Nexus Bridge</strong><small>Tela, câmera e microfone do Android</small></div><span class="mock-status success">Conectado</span></div>
-              <div class="mock-surface mock-device">
-                <div><strong><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#usb"></use></svg>Dispositivo Android (USB)</strong><small>Pixel 6a · Android 13 · ADB autorizado</small></div>
-                <div class="mock-buttons"><span>Detectar USB</span><span class="mock-primary">Conectar</span></div>
+            <div class="window-body" aria-hidden="true">
+              <div class="window-heading"><div><strong>Nexus Bridge</strong><small>Tela, câmera e microfone do Android</small></div><span class="mock-status success">Transmitindo</span></div>
+
+              <div class="mock-surface">
+                <div class="mock-row">
+                  <div>
+                    <strong>Dispositivo Android (USB)</strong>
+                    <span class="mock-select">Android · USB confirmado <span>⌄</span></span>
+                    <small>ADB autorizado</small>
+                  </div>
+                  <div class="mock-buttons"><span>Detectar USB</span><span class="mock-primary">Conectar</span><span class="mock-disabled">Desconectar</span></div>
+                </div>
               </div>
-              <div class="mock-surface mock-display">
-                <div><strong><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#screen"></use></svg>Tela do PC</strong><small>Cliente Android disponível</small></div>
-                <div class="mock-buttons"><span class="mock-status">Pronta</span><span class="mock-primary">Iniciar tela</span></div>
+
+              <div class="mock-surface mock-featured">
+                <div class="mock-row">
+                  <div>
+                    <strong>Tela do PC</strong>
+                    <small>Espelhamento · Áudio negociado</small>
+                    <small>Cliente Android respondeu. O motor configurou o vídeo.</small>
+                  </div>
+                  <span class="mock-status info">Espelhamento</span>
+                </div>
+                <div class="mock-controls">
+                  <span class="mock-check"><span class="mock-box">✓</span>Áudio do PC para o Android</span>
+                  <span class="mock-primary">Iniciar tela</span><span>Parar tela</span>
+                </div>
+                <p class="mock-expander">Configurações de vídeo <span>▸</span></p>
               </div>
+
               <div class="mock-capture">
                 <div class="mock-surface">
-                  <div class="mock-feature-title"><strong><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#camera"></use></svg>Câmera do Android</strong><span class="mock-status">Inativa</span></div>
-                  <small>Lente traseira · Filtro DirectShow x64</small>
-                  <div class="mock-select">Seleção de lente <span aria-hidden="true">⌄</span></div>
+                  <div class="mock-row">
+                    <strong>Câmera do Android</strong>
+                    <span class="mock-status">Inativa</span>
+                  </div>
+                  <small>Filtro DirectShow sem saída ativa</small>
+                  <span class="mock-select">Lente traseira <span>⌄</span></span>
+                  <div class="mock-buttons"><span>Ativar câmera</span><span class="mock-disabled">Desativar</span></div>
                 </div>
                 <div class="mock-surface">
-                  <div class="mock-feature-title"><strong><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#mic"></use></svg>Microfone do Android</strong><span class="mock-status success">Ativo</span></div>
-                  <small>Saída VB-CABLE · CABLE Output</small>
-                  <div class="mock-meter-line"><div class="mock-meter" role="img" aria-label="Exemplo de medidor de áudio: menos 24 decibéis"></div><span aria-hidden="true">−24 dB</span></div>
+                  <div class="mock-row">
+                    <strong>Microfone do Android</strong>
+                    <span class="mock-status success">Ativo</span>
+                  </div>
+                  <small>CABLE Input aberto</small>
+                  <div class="mock-meter-line"><span class="mock-meter"></span><span>−18 dB</span></div>
+                  <div class="mock-gain"><span>Ganho 100%</span><span class="mock-slider"><i></i></span></div>
+                  <div class="mock-buttons"><span class="mock-disabled">Ativar microfone</span><span>Desativar</span></div>
                 </div>
               </div>
+
               <div class="mock-surface mock-log">
-                <strong><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#terminal"></use></svg>Diagnóstico e registro de atividade</strong>
-                <div><time datetime="14:03:10">14:03:10</time><span>Dispositivo USB detectado</span></div>
-                <div><time datetime="14:03:11">14:03:11</time><span>Conexão ADB autorizada</span></div>
-                <div><time datetime="14:03:15">14:03:15</time><span>Saída de microfone em execução</span></div>
+                <strong>Diagnóstico e registro de atividade</strong>
+                <p class="mock-log-status">Encaminhamento USB ativo · Sockets scrcpy conectados</p>
+                <div><time>14:03:10</time><span>Dispositivo USB detectado</span></div>
+                <div><time>14:03:11</time><span>Conexão ADB autorizada</span></div>
+                <div><time>14:03:15</time><span>Microfone: CABLE Input aberto</span></div>
               </div>
             </div>
           </div>
-          <figcaption>Ilustração do painel Windows com dados de exemplo.</figcaption>
+          <figcaption>Representação do painel Windows com dados de exemplo. Não é uma captura de tela do aplicativo.</figcaption>
         </figure>
       </div>
     </section>
 
+    <!-- Como funciona -->
+    <section id="como-funciona" class="section container" aria-labelledby="how-title">
+      <header class="section-heading">
+        <p class="eyebrow">Como funciona</p>
+        <h2 id="how-title">Da conexão ao uso, em cinco etapas.</h2>
+        <p>O Nexus Bridge confirma a identidade do telefone, mantém um único servidor ADB e cria encaminhamentos locais para cada sessão. Nada é ativado automaticamente: você escolhe o recurso no painel.</p>
+      </header>
+      <ol class="flow-steps">
+        <li data-reveal>
+          <span class="flow-num" aria-hidden="true">1</span>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#phone"></use></svg>
+          <h3>Conecte o Android</h3>
+          <p>Use um cabo USB de dados e mantenha o telefone desbloqueado.</p>
+        </li>
+        <li data-reveal>
+          <span class="flow-num" aria-hidden="true">2</span>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#usb"></use></svg>
+          <h3>Detecte por USB</h3>
+          <p>Clique em <strong>Detectar USB</strong>. O ADB pode ser necessário para localizar o aparelho.</p>
+        </li>
+        <li data-reveal>
+          <span class="flow-num" aria-hidden="true">3</span>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#check"></use></svg>
+          <h3>Autorize e conecte</h3>
+          <p>Autorize a depuração USB no Android, selecione o dispositivo e clique em <strong>Conectar</strong>. Se houver código de pareamento, compare-o nos dois aparelhos.</p>
+        </li>
+        <li data-reveal>
+          <span class="flow-num" aria-hidden="true">4</span>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#play"></use></svg>
+          <h3>Selecione o recurso</h3>
+          <p>Inicie a tela, o monitor estendido, a câmera ou o microfone. Eles permanecem desligados até você ativá-los.</p>
+        </li>
+        <li data-reveal>
+          <span class="flow-num" aria-hidden="true">5</span>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#windows"></use></svg>
+          <h3>Use no Windows</h3>
+          <p>Abra o aplicativo consumidor e selecione o recurso — por exemplo, <strong>CABLE Output</strong> para o microfone ou <strong>Nexus Bridge Camera</strong> para a câmera.</p>
+        </li>
+      </ol>
+      <p class="flow-note"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#info"></use></svg><span>Câmera e microfone dependem de componentes instalados antes do uso (filtro DirectShow e VB-CABLE). A compatibilidade também varia conforme o aplicativo que consome o recurso.</span></p>
+    </section>
+
+    <!-- Instalação -->
     <section id="instalacao" class="section container" aria-labelledby="install-title">
-      <header class="section-heading"><h2 id="install-title">Comece em poucos passos.</h2><p>Separe um PC Windows x64, um telefone Android e um cabo USB de dados.</p></header>
+      <header class="section-heading">
+        <p class="eyebrow">Instalação</p>
+        <h2 id="install-title">Comece em poucos passos.</h2>
+        <p>Separe um PC Windows x64, um telefone Android e um cabo USB de dados.</p>
+      </header>
       <ol class="steps">
         <li data-reveal>
           <div class="step-top"><span aria-hidden="true">01</span><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#download"></use></svg></div>
           <h3>Baixe o pacote Windows</h3>
-          <p>Use o ZIP portátil para Windows x64.</p>
-          <a class="text-link" href="https://github.com/theeussx/NexusBridge/releases/download/v0.3.2-preview/NexusBridge-Windows-x64-preview.zip">Baixar ZIP <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#download"></use></svg></a>
+          <p>Use o ZIP portátil para Windows x64, na <a class="text-link-inline" href="#download">seção de download</a>.</p>
         </li>
         <li data-reveal>
           <div class="step-top"><span aria-hidden="true">02</span><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#phone"></use></svg></div>
-          <h3>Instale o cliente Android</h3>
+          <h3>Instale e abra o cliente Android</h3>
           <p>Instale o APK de teste e abra o Nexus Bridge no celular.</p>
-          <a class="text-link" href="https://github.com/theeussx/NexusBridge/releases/download/v0.3.2-preview/NexusBridge-Android-0.3.1-debug.apk">Baixar APK <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#download"></use></svg></a>
+          <a class="text-link" data-link="download-android" href="https://github.com/theeussx/NexusBridge/releases/tag/v0.3.2-preview">Baixar APK <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#download"></use></svg></a>
         </li>
         <li data-reveal>
           <div class="step-top"><span aria-hidden="true">03</span><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#archive"></use></svg></div>
           <h3>Extraia o ZIP completo</h3>
-          <p>Abra o <code>NexusBridge.exe</code> dentro da pasta extraída.</p>
-
+          <p>Extraia tudo antes de abrir o <code>NexusBridge.exe</code> na pasta extraída. Os motores e o runtime acompanham o executável.</p>
         </li>
         <li data-reveal>
           <div class="step-top"><span aria-hidden="true">04</span><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#usb"></use></svg></div>
-          <h3>Conecte o cabo USB</h3>
-          <p>Use um cabo de dados e mantenha o Android desbloqueado.</p>
-
+          <h3>Conecte o Android por USB</h3>
+          <p>Use um cabo de dados — cabos apenas de carga não estabelecem conexão — e mantenha o Android desbloqueado.</p>
         </li>
         <li data-reveal>
           <div class="step-top"><span aria-hidden="true">05</span><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#check"></use></svg></div>
-          <h3>Autorize a depuração USB</h3>
-          <p>Aceite a solicitação no Android e clique em <strong>Detectar USB</strong>.</p>
-
+          <h3>Autorize e detecte o USB</h3>
+          <p>Autorize a depuração USB no Android e clique em <strong>Detectar USB</strong> no painel.</p>
         </li>
         <li data-reveal>
           <div class="step-top"><span aria-hidden="true">06</span><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#play"></use></svg></div>
-          <h3>Conecte e inicie</h3>
-          <p>Selecione o aparelho, clique em <strong>Conectar</strong> e inicie o recurso.</p>
-
+          <h3>Conecte e inicie o recurso</h3>
+          <p>Selecione o dispositivo, clique em <strong>Conectar</strong> e inicie o recurso desejado no painel.</p>
         </li>
       </ol>
       <aside class="adb-note">
@@ -211,9 +385,14 @@
       </aside>
     </section>
 
+    <!-- Configuração por recurso -->
     <section class="section setup-section" id="configuracao" aria-labelledby="setup-title">
       <div class="container">
-        <header class="section-heading"><h2 id="setup-title">Configuração por recurso.</h2><p>Confira quais componentes instalar e como encaminhar cada recurso pelo USB.</p></header>
+        <header class="section-heading">
+          <p class="eyebrow">Configuração</p>
+          <h2 id="setup-title">Configuração por recurso.</h2>
+          <p>Confira quais componentes instalar e como cada recurso é consumido no Windows. Dependências importantes não ficam escondidas.</p>
+        </header>
         <div class="setup" data-tabs>
           <div class="setup-tabs" data-tab-list hidden>
             <button type="button" id="tab-screen" data-tab aria-controls="setup-screen"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#screen"></use></svg><span>Tela espelhada</span></button>
@@ -221,11 +400,18 @@
             <button type="button" id="tab-mic" data-tab aria-controls="setup-mic"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#mic"></use></svg><span>Microfone</span></button>
             <button type="button" id="tab-camera" data-tab aria-controls="setup-camera"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#camera"></use></svg><span>Câmera</span></button>
           </div>
+
           <section class="setup-panel screen" id="setup-screen" aria-labelledby="setup-title-screen" data-panel>
             <div class="setup-details">
               <h3 id="setup-title-screen">Tela espelhada</h3>
-              <ul class="requirements-list"><li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#check"></use></svg>Android 7.1 ou superior</li><li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#check"></use></svg>Cliente Nexus Bridge instalado e aberto</li><li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#check"></use></svg>Cabo USB de dados</li><li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#check"></use></svg>Depuração USB autorizada no ADB</li></ul>
-              <a class="text-link" href="https://github.com/theeussx/NexusBridge/blob/release/preparacao-publica-0.3.2/docs/ANDROID_CLIENT_SETUP.md">Abrir guia do recurso <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#external"></use></svg></a>
+              <p class="setup-intro">O modo base do Nexus Bridge: a área de trabalho do Windows no Android, com ajuste de enquadramento no cliente.</p>
+              <ul class="requirements-list">
+                <li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#check"></use></svg>Android 7.1 ou superior</li>
+                <li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#check"></use></svg>Cliente Nexus Bridge instalado e aberto no telefone</li>
+                <li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#check"></use></svg>Cabo USB de dados</li>
+                <li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#check"></use></svg>Depuração USB autorizada (ADB)</li>
+              </ul>
+              <a class="text-link" href="https://github.com/theeussx/NexusBridge/blob/release/preparacao-publica-0.3.2/docs/ANDROID_CLIENT_SETUP.md">Abrir guia do cliente Android <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#external"></use></svg></a>
             </div>
             <div class="setup-route" aria-hidden="true">
               <div class="route-node"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#screen"></use></svg><span>Tela do Windows</span></div>
@@ -233,11 +419,18 @@
               <div class="route-node"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#phone"></use></svg><span>Cliente Android</span></div>
             </div>
           </section>
+
           <section class="setup-panel extend" id="setup-extend" aria-labelledby="setup-title-extend" data-panel>
             <div class="setup-details">
               <h3 id="setup-title-extend">Monitor estendido</h3>
-              <ul class="requirements-list"><li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#check"></use></svg>Todos os requisitos da tela espelhada</li><li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#check"></use></svg>Driver MttVDD instalado separadamente</li><li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#check"></use></svg>Saída virtual configurada para estender no Windows</li><li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#check"></use></svg>Opção de espelhamento desmarcada no Android</li></ul>
-              <a class="text-link" href="https://github.com/theeussx/NexusBridge/blob/release/preparacao-publica-0.3.2/docs/architecture/DISPLAY_ENGINE_INTEGRATION.md">Abrir guia do recurso <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#external"></use></svg></a>
+              <p class="setup-intro">O telefone vira uma segunda tela contínua. Exige uma saída virtual ativa no Windows.</p>
+              <ul class="requirements-list">
+                <li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#check"></use></svg>Requisitos da tela espelhada</li>
+                <li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#check"></use></svg>Driver MttVDD instalado separadamente</li>
+                <li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#check"></use></svg>Saída virtual configurada para estender no Windows</li>
+                <li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#check"></use></svg>Opção <strong>Espelhar a tela do PC</strong> desmarcada no Android</li>
+              </ul>
+              <a class="text-link" href="https://github.com/theeussx/NexusBridge/blob/release/preparacao-publica-0.3.2/docs/architecture/DISPLAY_ENGINE_INTEGRATION.md">Abrir guia da tela estendida <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#external"></use></svg></a>
             </div>
             <div class="setup-route" aria-hidden="true">
               <div class="route-node"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#windows"></use></svg><span>Saída MttVDD</span></div>
@@ -245,11 +438,17 @@
               <div class="route-node"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#extend"></use></svg><span>Segunda tela</span></div>
             </div>
           </section>
+
           <section class="setup-panel mic" id="setup-mic" aria-labelledby="setup-title-mic" data-panel>
             <div class="setup-details">
               <h3 id="setup-title-mic">Microfone</h3>
-              <ul class="requirements-list"><li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#check"></use></svg>Android 11 ou superior</li><li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#check"></use></svg>Driver VB-CABLE instalado separadamente</li><li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#check"></use></svg>CABLE Output selecionado como entrada no aplicativo Windows</li></ul>
-              <a class="text-link" href="https://github.com/theeussx/NexusBridge/blob/release/preparacao-publica-0.3.2/docs/MICROPHONE_SETUP.md">Abrir guia do recurso <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#external"></use></svg></a>
+              <p class="setup-intro">O áudio do telefone chega ao Windows como entrada virtual, para ser escolhido no aplicativo de áudio ou chamada.</p>
+              <ul class="requirements-list">
+                <li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#check"></use></svg>Android 11 ou superior</li>
+                <li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#check"></use></svg>VB-CABLE instalado separadamente</li>
+                <li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#check"></use></svg><strong>CABLE Output</strong> selecionado como entrada no aplicativo consumidor</li>
+              </ul>
+              <a class="text-link" href="https://github.com/theeussx/NexusBridge/blob/release/preparacao-publica-0.3.2/docs/MICROPHONE_SETUP.md">Abrir guia do microfone <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#external"></use></svg></a>
             </div>
             <div class="setup-route" aria-hidden="true">
               <div class="route-node"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#mic"></use></svg><span>Microfone Android</span></div>
@@ -257,11 +456,18 @@
               <div class="route-node"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#sound"></use></svg><span>CABLE Output</span></div>
             </div>
           </section>
+
           <section class="setup-panel camera" id="setup-camera" aria-labelledby="setup-title-camera" data-panel>
             <div class="setup-details">
               <h3 id="setup-title-camera">Câmera</h3>
-              <ul class="requirements-list"><li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#check"></use></svg>Android 12 ou superior</li><li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#check"></use></svg>Filtro Nexus Bridge Camera instalado separadamente</li><li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#check"></use></svg>Aplicativo compatível com DirectShow x64</li><li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#check"></use></svg>Preparação e registro manual da DLL, que fica fora do ZIP da prévia</li></ul>
-              <a class="text-link" href="https://github.com/theeussx/NexusBridge/blob/release/preparacao-publica-0.3.2/docs/CAMERA_SETUP.md">Abrir guia do recurso <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#external"></use></svg></a>
+              <p class="setup-intro">A câmera do telefone aparece como câmera virtual DirectShow nos aplicativos Windows compatíveis.</p>
+              <ul class="requirements-list">
+                <li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#check"></use></svg>Android 12 ou superior</li>
+                <li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#check"></use></svg>Filtro Nexus Bridge Camera instalado separadamente</li>
+                <li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#check"></use></svg>Aplicativo compatível com DirectShow x64</li>
+                <li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#check"></use></svg>Preparação e registro manual da DLL — ela fica fora do ZIP desta prévia</li>
+              </ul>
+              <a class="text-link" href="https://github.com/theeussx/NexusBridge/blob/release/preparacao-publica-0.3.2/docs/CAMERA_SETUP.md">Abrir guia da câmera <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#external"></use></svg></a>
             </div>
             <div class="setup-route" aria-hidden="true">
               <div class="route-node"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#camera"></use></svg><span>Câmera do Android</span></div>
@@ -273,15 +479,20 @@
       </div>
     </section>
 
+    <!-- Compatibilidade -->
     <section id="compatibilidade" class="section container" aria-labelledby="compatibility-title">
       <div class="compat-layout">
         <div>
-          <header class="section-heading"><h2 id="compatibility-title">Compatibilidade sem surpresas.</h2></header>
+          <header class="section-heading">
+            <p class="eyebrow">Compatibilidade</p>
+            <h2 id="compatibility-title">Compatibilidade sem surpresas.</h2>
+          </header>
           <div class="validated"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#windows"></use></svg><span><strong>Plataforma validada</strong><span>Windows 10 Pro 22H2 x64</span></span></div>
           <p class="compat-note">A compatibilidade pode variar conforme o dispositivo Android, a versão do Windows, os componentes instalados e o aplicativo utilizado para consumir o recurso.</p>
+          <a class="text-link compat-link" href="https://github.com/theeussx/NexusBridge/blob/release/preparacao-publica-0.3.2/docs/architecture/COMPATIBILITY_MATRIX.md">Matriz de compatibilidade detalhada <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#external"></use></svg></a>
         </div>
         <div class="table-shell">
-          <table aria-labelledby="compatibility-title">
+          <table aria-describedby="compatibility-title">
             <thead><tr><th scope="col">Recurso</th><th scope="col">Requisitos</th><th scope="col">Estado</th></tr></thead>
             <tbody>
               <tr><th scope="row"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#screen"></use></svg><span>Tela</span></th><td>Android 7.1+</td><td><span class="table-state"><span class="status-dot"></span>Prévia técnica</span></td></tr>
@@ -294,12 +505,79 @@
       </div>
     </section>
 
+    <!-- Download -->
+    <section id="download" class="section download-section" aria-labelledby="download-title">
+      <div class="container">
+        <header class="section-heading">
+          <p class="eyebrow">Download</p>
+          <h2 id="download-title">Baixe o Nexus Bridge.</h2>
+          <p>Pacote Windows x64 e cliente Android da prévia técnica <strong data-version>v0.3.2-preview</strong>, publicados na release do GitHub com arquivos SHA-256 para conferência de integridade.</p>
+        </header>
+        <div class="download-grid">
+          <article class="download-card download-windows">
+            <div class="download-card-top">
+              <span class="download-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#windows"></use></svg></span>
+              <div>
+                <h3>Nexus Bridge para Windows</h3>
+                <p class="download-meta">Windows x64 · <span data-version>v0.3.2-preview</span> · ZIP portátil · ≈ 75,8 MB</p>
+              </div>
+              <span class="chip chip-preview"><span class="status-dot"></span>Prévia</span>
+            </div>
+            <p class="download-desc">Inclui o runtime .NET e os motores de tela e captura. Extraia o ZIP inteiro e abra <code>NexusBridge.exe</code> na pasta extraída.</p>
+            <ul class="download-file">
+              <li><code>NexusBridge-Windows-x64-preview.zip</code></li>
+              <li>Conferência: <a class="text-link-inline" data-link="sha256-windows" href="https://github.com/theeussx/NexusBridge/releases/tag/v0.3.2-preview">arquivo SHA-256</a></li>
+            </ul>
+            <a class="button button-primary button-block" data-link="download-windows" href="https://github.com/theeussx/NexusBridge/releases/tag/v0.3.2-preview"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#download"></use></svg><span>Baixar para Windows x64</span></a>
+            <p class="download-note">O executável desta prévia está sem assinatura Authenticode; o Windows pode exibir um aviso ao abrir.</p>
+          </article>
+
+          <article class="download-card download-android">
+            <div class="download-card-top">
+              <span class="download-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#android"></use></svg></span>
+              <div>
+                <h3>Cliente Android</h3>
+                <p class="download-meta">Android 7.1+ · <span>0.3.1</span> · APK de teste · ≈ 7,0 MB</p>
+              </div>
+              <span class="chip chip-preview"><span class="status-dot"></span>Prévia</span>
+            </div>
+            <p class="download-desc">O cliente que recebe a tela no telefone. Instale, abra o aplicativo e conecte o aparelho ao PC por USB.</p>
+            <ul class="download-file">
+              <li><code>NexusBridge-Android-0.3.1-debug.apk</code></li>
+              <li>Conferência: <a class="text-link-inline" data-link="sha256-android" href="https://github.com/theeussx/NexusBridge/releases/tag/v0.3.2-preview">arquivo SHA-256</a></li>
+            </ul>
+            <a class="button button-secondary button-block" data-link="download-android" href="https://github.com/theeussx/NexusBridge/releases/tag/v0.3.2-preview"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#download"></use></svg><span>Baixar o APK de teste</span></a>
+            <p class="download-note">Assinatura de desenvolvimento, destinada a testes. A distribuição usará a chave do mantenedor.</p>
+          </article>
+        </div>
+
+        <div class="download-basics">
+          <div class="download-basics-copy">
+            <h3>Requisitos básicos</h3>
+            <ul>
+              <li>PC Windows x64 com o pacote extraído</li>
+              <li>Telefone Android com o cliente instalado e aberto</li>
+              <li>Cabo USB de dados</li>
+              <li>Depuração USB autorizada; ADB/Platform-Tools quando solicitado</li>
+            </ul>
+          </div>
+          <ol class="download-steps">
+            <li><span>1</span> Baixe e extraia o ZIP completo.</li>
+            <li><span>2</span> Instale o APK e abra o cliente Android.</li>
+            <li><span>3</span> Conecte por USB, clique em <strong>Detectar USB</strong> e <strong>Conectar</strong>.</li>
+          </ol>
+          <p class="download-release-link"><a class="text-link" data-link="release" href="https://github.com/theeussx/NexusBridge/releases/tag/v0.3.2-preview"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#github"></use></svg>Ver a release <span data-version>v0.3.2-preview</span> no GitHub <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#external"></use></svg></a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prévia técnica -->
     <section class="container" aria-labelledby="preview-title">
       <div class="preview-panel" data-reveal>
         <div class="preview-symbol" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#terminal"></use></svg></div>
         <div class="preview-copy">
-          <div class="preview-version"><span class="status-dot"></span>v0.3.2-preview</div>
-          <h2 id="preview-title">Uma prévia técnica.</h2>
+          <div class="preview-version"><span class="status-dot"></span><span data-version>v0.3.2-preview</span></div>
+          <h2 id="preview-title">Uma prévia técnica, com os limites à vista.</h2>
           <p>O Nexus Bridge está em prévia técnica. Algumas funções dependem de componentes externos e a compatibilidade de câmera, áudio e vídeo pode variar de acordo com o dispositivo e o aplicativo utilizado.</p>
         </div>
         <ul class="preview-links">
@@ -311,8 +589,13 @@
       </div>
     </section>
 
+    <!-- Documentação -->
     <section id="documentacao" class="section container" aria-labelledby="docs-title">
-      <header class="section-heading"><h2 id="docs-title">Documentação.</h2><p>Guias de instalação, configuração e diagnóstico para a prévia técnica.</p></header>
+      <header class="section-heading">
+        <p class="eyebrow">Documentação</p>
+        <h2 id="docs-title">Documentação.</h2>
+        <p>Guias de instalação, configuração e diagnóstico para a prévia técnica.</p>
+      </header>
       <ul class="docs-grid">
         <li><a href="https://github.com/theeussx/NexusBridge/blob/release/preparacao-publica-0.3.2/docs/GETTING_STARTED.md"><span class="doc-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#terminal"></use></svg></span><span><strong>Instalação e diagnóstico</strong><span>Conexão USB, ADB e solução de problemas.</span></span><svg class="icon doc-arrow" aria-hidden="true" focusable="false"><use href="assets/icons.svg#external"></use></svg></a></li>
         <li><a href="https://github.com/theeussx/NexusBridge/blob/release/preparacao-publica-0.3.2/docs/ANDROID_CLIENT_SETUP.md"><span class="doc-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#android"></use></svg></span><span><strong>Cliente Android</strong><span>APK, ajuste da imagem e modos de tela.</span></span><svg class="icon doc-arrow" aria-hidden="true" focusable="false"><use href="assets/icons.svg#external"></use></svg></a></li>
@@ -324,16 +607,17 @@
       </ul>
     </section>
 
+    <!-- CTA final -->
     <section class="closing" aria-labelledby="closing-title">
       <div class="container closing-inner">
         <span class="closing-mark" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#mark"></use></svg></span>
         <h2 id="closing-title">Dê uma nova função ao seu Android.</h2>
         <p>Baixe a prévia, conecte seu telefone ao Windows e experimente uma nova forma de usar sua tela, câmera e microfone.</p>
         <div class="actions">
-          <a class="button button-primary" href="https://github.com/theeussx/NexusBridge/releases/download/v0.3.2-preview/NexusBridge-Windows-x64-preview.zip"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#download"></use></svg><span>Baixar Nexus Bridge</span></a>
+          <a class="button button-primary" data-link="download-windows" href="https://github.com/theeussx/NexusBridge/releases/tag/v0.3.2-preview"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#download"></use></svg><span>Baixar Nexus Bridge</span></a>
           <a class="button button-secondary" href="#documentacao"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#book"></use></svg><span>Ler a documentação</span></a>
         </div>
-        <a class="closing-release" href="https://github.com/theeussx/NexusBridge/releases/tag/v0.3.2-preview">Windows x64 · v0.3.2-preview <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#external"></use></svg></a>
+        <a class="closing-release" data-link="release" href="https://github.com/theeussx/NexusBridge/releases/tag/v0.3.2-preview">Windows x64 · <span data-version>v0.3.2-preview</span> <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#external"></use></svg></a>
       </div>
     </section>
   </main>
@@ -344,7 +628,8 @@
         <a href="#inicio" class="brand" aria-label="Nexus Bridge, início"><span class="brand-mark"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#mark"></use></svg></span><span>Nexus<span class="brand-bridge"> Bridge</span></span></a>
         <nav aria-label="Navegação do rodapé">
           <a href="https://github.com/theeussx/NexusBridge"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#github"></use></svg> GitHub</a>
-          <a href="https://github.com/theeussx/NexusBridge/releases/tag/v0.3.2-preview">Release v0.3.2-preview</a>
+          <a href="https://github.com/theeussx/NexusBridge/releases/tag/v0.3.2-preview">Release <span data-version>v0.3.2-preview</span></a>
+          <a href="#download">Download</a>
           <a href="#documentacao">Documentação</a>
           <a href="https://github.com/theeussx/NexusBridge/issues">Issues</a>
           <a href="https://github.com/theeussx/NexusBridge/blob/release/preparacao-publica-0.3.2/CONTRIBUTING.md">Contribuição</a>
