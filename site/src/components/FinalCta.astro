@@ -1,0 +1,30 @@
+---
+import { ArrowUpRight, BookOpen, Download } from "lucide-astro";
+import LogoMark from "./icons/LogoMark.astro";
+import { SITE } from "../config/site";
+---
+<section class="closing" aria-labelledby="closing-title">
+  <div class="wrap relative py-[clamp(58px,8vw,100px)]">
+    <span class="mb-5 inline-grid size-[62px] place-items-center rounded-[14px] border border-[#4669a6] bg-[#1b3766] text-[#b1d3ff]" aria-hidden="true">
+      <LogoMark class="size-[50px]" />
+    </span>
+    <h2 id="closing-title" class="mx-auto max-w-[720px]">Dê uma nova função ao seu Android.</h2>
+    <p class="mx-auto mb-[26px] mt-3.5 max-w-[540px] text-[#c2cee3]">
+      Baixe a prévia, conecte seu telefone ao Windows e experimente uma nova forma de usar sua tela, câmera e microfone.
+    </p>
+    <div class="flex flex-wrap justify-center gap-2.5">
+      <a class="btn btn-primary" href={SITE.downloadWindowsUrl}>
+        <Download class="size-[1.15em]" aria-hidden="true" /><span>Baixar Nexus Bridge</span>
+      </a>
+      <a class="btn btn-secondary" href="#documentacao">
+        <BookOpen class="size-[1.15em]" aria-hidden="true" /><span>Ler a documentação</span>
+      </a>
+    </div>
+    <a
+      class="mt-4 inline-flex items-center gap-1.5 font-mono text-[0.74rem] text-[#c5d3ed] hover:text-ink"
+      href={SITE.releaseUrl}
+    >
+      Windows x64 · {SITE.version} <ArrowUpRight class="size-3.5" aria-hidden="true" />
+    </a>
+  </div>
+</section>

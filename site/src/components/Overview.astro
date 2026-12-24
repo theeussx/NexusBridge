@@ -1,0 +1,54 @@
+---
+import ItemIcon from "./ItemIcon.astro";
+import type { IconKey } from "../data/content";
+
+const points: { icon: IconKey; title: string; text: string }[] = [
+  {
+    icon: "usb",
+    title: "USB como transporte",
+    text: "Detecção e autorização do aparelho pelo ADB, com encaminhamentos locais por sessão.",
+  },
+  {
+    icon: "screen",
+    title: "Do Windows para o Android",
+    text: "Tela espelhada ou monitor estendido, com áudio do PC negociado na sessão de tela.",
+  },
+  {
+    icon: "camera",
+    title: "Do Android para o Windows",
+    text: "Câmera DirectShow e microfone via VB-CABLE, quando os componentes estão instalados.",
+  },
+];
+---
+<section class="wrap grid items-center gap-9 py-[clamp(64px,9vw,112px)] min-[900px]:grid-cols-[0.92fr_1.08fr] min-[900px]:gap-[clamp(32px,5vw,64px)]" aria-labelledby="overview-title">
+  <div>
+    <p class="eyebrow">Visão geral</p>
+    <h2 id="overview-title">Um único painel. Novas possibilidades para seu Android.</h2>
+    <p class="mt-4 max-w-[560px] text-sec">
+      O Nexus Bridge é um aplicativo Windows que se comunica com o telefone por um cabo USB de dados. No painel, você detecta o aparelho, estabelece a conexão e inicia somente o recurso de que precisa: a tela do PC no Android, um monitor estendido, a câmera ou o microfone como periférico do Windows.
+    </p>
+    <p class="mt-4 max-w-[560px] text-sec">
+      Os fluxos são separados e sob seu controle. A sessão de tela pode enviar também o áudio de reprodução do PC para o telefone; câmera e microfone começam desligados e são ativados manualmente, um de cada vez ou em conjunto.
+    </p>
+    <ul class="mt-[26px] max-w-[560px] list-none">
+      {
+        points.map((point) => (
+          <li class="flex items-start gap-[13px] border-t border-line py-3.5 last:border-b">
+            <ItemIcon name={point.icon} class="mt-[3px] size-5 shrink-0 text-acc" />
+            <span>
+              <strong class="block text-[0.95rem]">{point.title}</strong>
+              <small class="mt-0.5 block text-[0.83rem] leading-[1.5] text-sec">{point.text}</small>
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <figure class="overview-figure" data-reveal>
+    <img src="/assets/overview.svg" width="600" height="400" alt="" aria-hidden="true" loading="lazy" />
+    <figcaption class="mt-3.5 grid gap-[7px] border-t border-line pt-3.5 text-[0.82rem] text-sec min-[640px]:grid-cols-2">
+      <span><i class="flow-dot bg-acc" aria-hidden="true"></i>Windows → Android: tela e áudio do PC</span>
+      <span><i class="flow-dot bg-acc2" aria-hidden="true"></i>Android → Windows: câmera e microfone</span>
+    </figcaption>
+  </figure>
+</section>

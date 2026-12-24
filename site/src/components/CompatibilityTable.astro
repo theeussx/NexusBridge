@@ -1,0 +1,58 @@
+---
+import { ArrowUpRight } from "lucide-astro";
+import SectionHeading from "./SectionHeading.astro";
+import ItemIcon from "./ItemIcon.astro";
+import WindowsMark from "./icons/WindowsMark.astro";
+import { COMPAT_ROWS } from "../data/content";
+import { DOCS, SITE } from "../config/site";
+
+const cellClass = "px-[clamp(10px,1.8vw,20px)] py-[clamp(10px,1.8vw,18px)]";
+---
+<section id="compatibilidade" class="wrap grid items-center gap-7 py-[clamp(64px,9vw,112px)] min-[900px]:grid-cols-[0.72fr_1.28fr] min-[900px]:gap-[clamp(32px,5vw,72px)]" aria-labelledby="compatibility-title">
+  <div>
+    <SectionHeading eyebrow="Compatibilidade" title="Compatibilidade sem surpresas." titleId="compatibility-title" class="mb-[18px]" />
+    <div class="inline-flex items-center gap-3 rounded-lg border border-[#304a72] bg-elevated px-3.5 py-2.5">
+      <WindowsMark class="size-5 text-acc" />
+      <span>
+        <strong class="block text-[0.82rem]">Plataforma validada</strong>
+        <span class="block text-[0.82rem] text-[#c5d6f3]">{SITE.validatedPlatform}</span>
+      </span>
+    </div>
+    <p class="mt-4 max-w-[440px] text-[0.92rem] text-sec">
+      A compatibilidade pode variar conforme o dispositivo Android, a versão do Windows, os componentes instalados e o aplicativo utilizado para consumir o recurso.
+    </p>
+    <a class="text-link mt-3.5" href={DOCS.compatibilityMatrix}>
+      Matriz de compatibilidade detalhada <ArrowUpRight class="size-4" aria-hidden="true" />
+    </a>
+  </div>
+
+  <div class="min-w-0 overflow-x-auto rounded-xl border border-line bg-surface">
+    <table class="w-full border-collapse text-left text-[clamp(0.78rem,1.4vw,0.9rem)] leading-[1.45]" aria-describedby="compatibility-title">
+      <thead class="bg-elevated text-[#ced9ef]">
+        <tr>
+          <th scope="col" class:list={[cellClass, "font-semibold"]}>Recurso</th>
+          <th scope="col" class:list={[cellClass, "font-semibold"]}>Requisitos</th>
+          <th scope="col" class:list={[cellClass, "font-semibold"]}>Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          COMPAT_ROWS.map((row) => (
+            <tr>
+              <th scope="row" class:list={[cellClass, "border-t border-line font-semibold"]}>
+                <ItemIcon name={row.icon} class="mr-[7px] inline size-4 align-[-0.22em] text-acc max-[430px]:hidden" />
+                <span>{row.resource}</span>
+              </th>
+              <td class:list={[cellClass, "border-t border-line text-sec"]}>{row.requirements}</td>
+              <td class:list={[cellClass, "border-t border-line"]}>
+                <span class="inline-flex items-center gap-1.5 whitespace-nowrap text-[#a8e3d3]">
+                  <span class="status-dot size-[6px] text-amb" />Prévia técnica
+                </span>
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

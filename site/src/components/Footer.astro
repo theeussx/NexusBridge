@@ -1,0 +1,35 @@
+---
+import { ArrowUpRight, Github } from "lucide-astro";
+import LogoMark from "./icons/LogoMark.astro";
+import { DOCS, SITE } from "../config/site";
+
+const linkClass =
+  "inline-flex min-h-[34px] items-center text-[0.83rem] text-sec transition-colors hover:text-ink";
+---
+<footer class="border-t border-line pt-[30px]">
+  <div class="wrap">
+    <div class="flex flex-wrap items-center justify-between gap-x-[26px] gap-y-[15px] pb-[22px]">
+      <a href="#inicio" class="brand" aria-label="Nexus Bridge, início">
+        <span class="brand-mark"><LogoMark /></span>
+        <span>Nexus<span class="brand-bridge"> Bridge</span></span>
+      </a>
+      <nav class="flex flex-wrap gap-x-[18px] gap-y-1" aria-label="Navegação do rodapé">
+        <a href={SITE.githubUrl} class:list={[linkClass, "gap-1.5"]}>
+          <Github class="size-4" aria-hidden="true" /> GitHub
+        </a>
+        <a href={SITE.releaseUrl} class={linkClass}>Release {SITE.version}</a>
+        <a href="#download" class={linkClass}>Download</a>
+        <a href="#documentacao" class={linkClass}>Documentação</a>
+        <a href={SITE.issuesUrl} class={linkClass}>Issues</a>
+        <a href={DOCS.contributing} class={linkClass}>Contribuição</a>
+      </nav>
+    </div>
+    <div class="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 border-t border-line py-4">
+      <p class="text-[0.78rem] text-mut">A licença do código original do Nexus Bridge está em definição.</p>
+      <a class="text-link text-[0.8rem]" href={DOCS.thirdPartyNotices}>
+        Licenças e avisos de terceiros
+        <ArrowUpRight class="size-4" aria-hidden="true" />
+      </a>
+    </div>
+  </div>
+</footer>

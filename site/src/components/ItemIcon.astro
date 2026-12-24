@@ -1,0 +1,39 @@
+---
+import {
+  Monitor, MonitorSmartphone, Mic, Camera, Smartphone, Volume2, Download,
+  Archive, Check, Play, Usb, Terminal, LayoutGrid, History, ShieldCheck,
+} from "lucide-astro";
+import WindowsMark from "./icons/WindowsMark.astro";
+import AndroidMark from "./icons/AndroidMark.astro";
+import type { IconKey } from "../data/content";
+
+interface Props {
+  name: IconKey;
+  class?: string;
+  strokeWidth?: number;
+}
+const { name, class: cls, strokeWidth } = Astro.props;
+
+const MAP = {
+  screen: Monitor,
+  extend: MonitorSmartphone,
+  mic: Mic,
+  camera: Camera,
+  phone: Smartphone,
+  windows: WindowsMark,
+  sound: Volume2,
+  download: Download,
+  archive: Archive,
+  check: Check,
+  play: Play,
+  usb: Usb,
+  terminal: Terminal,
+  android: AndroidMark,
+  grid: LayoutGrid,
+  history: History,
+  shield: ShieldCheck,
+} as const;
+
+const Icon = MAP[name];
+---
+{strokeWidth ? <Icon class={cls} strokeWidth={strokeWidth} /> : <Icon class={cls} />}

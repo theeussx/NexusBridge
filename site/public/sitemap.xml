@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- TODO: substituir SEU-DOMINIO pelo domínio público da landing page
-     e remover este comentário. Ver site/README.md. -->
+     e remover este comentário. Ver site/src/config/site.ts (siteUrl). -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://SEU-DOMINIO/</loc>

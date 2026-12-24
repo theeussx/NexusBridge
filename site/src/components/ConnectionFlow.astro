@@ -1,0 +1,29 @@
+---
+import { Info } from "lucide-astro";
+import SectionHeading from "./SectionHeading.astro";
+import ItemIcon from "./ItemIcon.astro";
+import { FLOW_STEPS } from "../data/content";
+---
+<section id="como-funciona" class="wrap py-[clamp(64px,9vw,112px)]" aria-labelledby="how-title">
+  <SectionHeading eyebrow="Como funciona" title="Da conexão ao uso, em cinco etapas." titleId="how-title">
+    <p class="mt-3.5 text-sec">
+      O Nexus Bridge confirma a identidade do telefone, mantém um único servidor ADB e cria encaminhamentos locais para cada sessão. Nada é ativado automaticamente: você escolhe o recurso no painel.
+    </p>
+  </SectionHeading>
+  <ol class="flow-steps">
+    {
+      FLOW_STEPS.map((step, i) => (
+        <li data-reveal>
+          <span class="flow-num" aria-hidden="true">{i + 1}</span>
+          <ItemIcon name={step.icon} class="size-7" />
+          <h3>{step.title}</h3>
+          <p set:html={step.text} />
+        </li>
+      ))
+    }
+  </ol>
+  <p class="flow-note">
+    <Info class="size-5 shrink-0" aria-hidden="true" />
+    <span>Câmera e microfone dependem de componentes instalados antes do uso (filtro DirectShow e VB-CABLE). A compatibilidade também varia conforme o aplicativo que consome o recurso.</span>
+  </p>
+</section>

@@ -1,0 +1,81 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { SITE } from "../config/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title = `${SITE.name} — ${SITE.tagline}`,
+  description = SITE.description,
+} = Astro.props;
+
+// Canonical/og:url só quando o domínio público estiver definido em SITE.siteUrl.
+const canonical = SITE.siteUrl ? new URL(Astro.url.pathname, SITE.siteUrl).href : undefined;
+const ogImage = "/assets/og-image.png";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: SITE.name,
+  description:
+    "Aplicativo Windows que usa um dispositivo Android conectado por USB como tela, monitor estendido, câmera e microfone.",
+  applicationCategory: "UtilitiesApplication",
+  operatingSystem:
+    "Windows 10 x64 (validado em Windows 10 Pro 22H2 x64), Android 7.1 ou superior",
+  softwareVersion: SITE.version.replace(/^v/, ""),
+  url: SITE.releaseUrl,
+  downloadUrl: SITE.downloadWindowsUrl,
+  isAccessibleForFree: true,
+  author: { "@type": "Organization", name: SITE.name, url: SITE.githubUrl },
+};
+---
+<!doctype html>
+<html lang="pt-BR" id="inicio">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080d18" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow" />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Nexus Bridge: computador Windows conectado por USB a um telefone Android, com tela, monitor estendido, câmera e microfone."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/assets/nexus-bridge.png" type="image/png" sizes="128x128" />
+    <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script>
+      import "../scripts/site.ts";
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+    <Header />
+    <main id="conteudo" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

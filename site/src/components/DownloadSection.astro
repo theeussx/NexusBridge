@@ -1,0 +1,106 @@
+---
+import { ArrowUpRight, Download, Github } from "lucide-astro";
+import SectionHeading from "./SectionHeading.astro";
+import ItemIcon from "./ItemIcon.astro";
+import WindowsMark from "./icons/WindowsMark.astro";
+import { SITE } from "../config/site";
+
+const basics = [
+  "PC Windows x64 com o pacote extraído",
+  "Telefone Android com o cliente instalado e aberto",
+  "Cabo USB de dados",
+  "Depuração USB autorizada; ADB/Platform-Tools quando solicitado",
+];
+---
+<section id="download" class="border-y border-line bg-deep py-[clamp(64px,9vw,112px)]" aria-labelledby="download-title">
+  <div class="wrap">
+    <SectionHeading eyebrow="Download" title="Baixe o Nexus Bridge." titleId="download-title">
+      <p class="mt-3.5 text-sec">
+        Pacote Windows x64 e cliente Android da prévia técnica <strong class="font-semibold text-ink">{SITE.version}</strong>, publicados na release do GitHub com arquivos SHA-256 para conferência de integridade.
+      </p>
+    </SectionHeading>
+
+    <div class="grid gap-4 min-[900px]:grid-cols-2">
+      <article class="flex flex-col rounded-2xl border border-[#2f5b9d] bg-surface p-[clamp(22px,3vw,32px)]">
+        <div class="flex items-start gap-3.5">
+          <span class="grid size-[50px] shrink-0 place-items-center rounded-[11px] border border-linestrong bg-elevated text-link">
+            <WindowsMark class="size-6" />
+          </span>
+          <div class="min-w-0 flex-1">
+            <h3 class="text-[1.32rem]">Nexus Bridge para Windows</h3>
+            <p class="mt-1 text-[0.8rem] text-mut">Windows x64 · {SITE.version} · ZIP portátil · {SITE.windowsZipSize}</p>
+          </div>
+          <span class="chip chip-preview"><span class="status-dot"></span>Prévia</span>
+        </div>
+        <p class="mt-4 text-[0.93rem] text-sec">
+          Inclui o runtime .NET e os motores de tela e captura. Extraia o ZIP inteiro e abra <code>NexusBridge.exe</code> na pasta extraída.
+        </p>
+        <ul class="download-file">
+          <li><code>NexusBridge-Windows-x64-preview.zip</code></li>
+          <li>Conferência: <a class="text-link-inline" href={SITE.sha256WindowsUrl}>arquivo SHA-256</a></li>
+        </ul>
+        <a class="btn btn-primary btn-block mt-auto" href={SITE.downloadWindowsUrl}>
+          <Download class="size-[1.15em]" aria-hidden="true" /><span>Baixar para Windows x64</span>
+        </a>
+        <p class="mt-3 text-[0.79rem] leading-[1.5] text-mut">
+          O executável desta prévia está sem assinatura Authenticode; o Windows pode exibir um aviso ao abrir.
+        </p>
+      </article>
+
+      <article class="flex flex-col rounded-2xl border border-line bg-surface p-[clamp(22px,3vw,32px)]">
+        <div class="flex items-start gap-3.5">
+          <span class="grid size-[50px] shrink-0 place-items-center rounded-[11px] border border-linestrong bg-elevated text-suc">
+            <ItemIcon name="android" class="size-6" />
+          </span>
+          <div class="min-w-0 flex-1">
+            <h3 class="text-[1.32rem]">Cliente Android</h3>
+            <p class="mt-1 text-[0.8rem] text-mut">Android 7.1+ · 0.3.1 · APK de teste · {SITE.androidApkSize}</p>
+          </div>
+          <span class="chip chip-preview"><span class="status-dot"></span>Prévia</span>
+        </div>
+        <p class="mt-4 text-[0.93rem] text-sec">
+          O cliente que recebe a tela no telefone. Instale, abra o aplicativo e conecte o aparelho ao PC por USB.
+        </p>
+        <ul class="download-file">
+          <li><code>NexusBridge-Android-0.3.1-debug.apk</code></li>
+          <li>Conferência: <a class="text-link-inline" href={SITE.sha256AndroidUrl}>arquivo SHA-256</a></li>
+        </ul>
+        <a class="btn btn-secondary btn-block mt-auto" href={SITE.downloadAndroidUrl}>
+          <Download class="size-[1.15em]" aria-hidden="true" /><span>Baixar o APK de teste</span>
+        </a>
+        <p class="mt-3 text-[0.79rem] leading-[1.5] text-mut">
+          Assinatura de desenvolvimento, destinada a testes. A distribuição usará a chave do mantenedor.
+        </p>
+      </article>
+    </div>
+
+    <div class="mt-4 grid gap-[22px] rounded-2xl border border-line bg-surface p-[clamp(20px,3vw,30px)] min-[900px]:grid-cols-[1.1fr_1fr_auto] min-[900px]:items-start">
+      <div class="download-basics-copy">
+        <h3 class="text-[1.1rem]">Requisitos básicos</h3>
+        <ul class="mt-3.5 grid list-none gap-2 text-[0.9rem] text-sec">
+          {basics.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+      <ol class="grid list-none content-start gap-3">
+        <li class="flex items-start gap-3 text-[0.9rem] leading-[1.55] text-sec">
+          <span class="grid size-[25px] shrink-0 place-items-center rounded-full border border-linestrong bg-elevated font-mono text-[0.74rem] font-semibold text-[#b9d0fb]">1</span>
+          <span>Baixe e extraia o ZIP completo.</span>
+        </li>
+        <li class="flex items-start gap-3 text-[0.9rem] leading-[1.55] text-sec">
+          <span class="grid size-[25px] shrink-0 place-items-center rounded-full border border-linestrong bg-elevated font-mono text-[0.74rem] font-semibold text-[#b9d0fb]">2</span>
+          <span>Instale o APK e abra o cliente Android.</span>
+        </li>
+        <li class="flex items-start gap-3 text-[0.9rem] leading-[1.55] text-sec">
+          <span class="grid size-[25px] shrink-0 place-items-center rounded-full border border-linestrong bg-elevated font-mono text-[0.74rem] font-semibold text-[#b9d0fb]">3</span>
+          <span>Conecte por USB, clique em <strong class="font-semibold text-ink">Detectar USB</strong> e <strong class="font-semibold text-ink">Conectar</strong>.</span>
+        </li>
+      </ol>
+      <p class="flex items-center">
+        <a class="text-link" href={SITE.releaseUrl}>
+          <Github class="size-4" aria-hidden="true" />
+          Ver a release {SITE.version} no GitHub <ArrowUpRight class="size-4" aria-hidden="true" />
+        </a>
+      </p>
+    </div>
+  </div>
+</section>

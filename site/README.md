@@ -1,42 +1,43 @@
 # Landing page do Nexus Bridge
 
-Site institucional estático (HTML/CSS/JS, sem framework e sem dependências de build). Serve esta pasta com qualquer servidor estático. Na raiz do repositório, execute:
+Site institucional em **Astro 5 + TypeScript + Tailwind CSS v4 + Lucide**, gerado como site estático (zero JavaScript por padrão; um único script inline para menu, scrollspy, abas e revelação de seções).
+
+## Desenvolvimento
+
+Na raiz do repositório:
 
 ```powershell
-python -m http.server 8080 --bind 127.0.0.1 --directory site
+npm --prefix site install
+npm --prefix site run dev      # http://localhost:4321
+npm --prefix site run build    # gera site/dist
+npm --prefix site run check    # type-check (tsc) dos arquivos TS
 ```
 
-Abra <http://127.0.0.1:8080>. A página pode ser hospedada na raiz de um domínio ou em um subdiretório. Os guias são documentos Markdown da branch da prévia. Os botões de download apontam para o ZIP Windows x64 e o APK de teste publicados na release correspondente.
+Os guias linkados são documentos Markdown da branch da prévia. Os botões de download apontam para o ZIP Windows x64 e o APK de teste publicados na release.
 
 ## Estrutura
 
-| Arquivo | Papel |
+| Caminho | Papel |
 | --- | --- |
-| `index.html` | Conteúdo: hero, visão geral, recursos, painel, instalação, configuração, compatibilidade, download, prévia técnica, documentação, CTA e rodapé. |
-| `styles.css` | Design system (tokens de cor/tipografia/espaçamento) e estilos responsivos mobile-first. |
-| `site.js` | Menu mobile, scrollspy, abas de configuração, revelação por scroll e aplicação da configuração central. |
-| `site-config.js` | **Fonte única da versão e das URLs de download/release.** Ao publicar uma nova prévia, atualize versão e URLs aqui. Os elementos com `data-link`/`data-version` no HTML recebem os valores via `site.js`; sem JavaScript, os `href` padrão apontam para a página da release. |
-| `assets/bridge.svg` | Ilustração do hero (PC com o painel + Android espelhado, cabo USB bidirecional). |
-| `assets/feature-*.svg` | Diagramas individuais de tela, monitor estendido, câmera e microfone. |
-| `assets/overview.svg` | Diagrama de comunicação Windows ⇄ Android da visão geral. |
-| `assets/icons.svg` | Sprite de ícones (`<symbol>`), referenciados com `<use>`. |
-| `assets/og-image.png` | Imagem Open Graph 1200×630. |
-| `robots.txt`, `sitemap.xml` | SEO técnico (ver pendência abaixo). |
+| `src/config/site.ts` | **Fonte única da versão e das URLs** (download, release, GitHub, documentação). Publicar nova prévia = editar este arquivo. `siteUrl` vazio omite canonical/og:url até o domínio público ser definido. |
+| `src/data/content.ts` | Conteúdo editorial separado dos componentes: recursos, fluxo de conexão, instalação, abas de configuração, compatibilidade e documentação. |
+| `src/layouts/BaseLayout.astro` | `<head>` (SEO, Open Graph, JSON-LD), fontes, header/footer e o script de interações. |
+| `src/components/` | Seções da página: `Header`, `Hero`, `Overview`, `FeatureSection`, `SoftwarePreview`, `ConnectionFlow`, `InstallationSteps`, `SetupTabs`, `CompatibilityTable`, `DownloadSection`, `PreviewNotice`, `DocsSection`, `FinalCta`, `Footer` (+ ícones próprios em `icons/`). |
+| `src/styles/global.css` | Tokens do design system (tema Tailwind v4) e CSS dos widgets complexos (mock do painel, diagramas de rota, abas, menu mobile). |
+| `src/scripts/site.ts` | Menu mobile acessível, scrollspy, abas com teclado e revelação por scroll. Progressive enhancement: sem JS a página fica completa e funcional. |
+| `public/` | Assets servidos como estão: ilustrações SVG, fontes, `og-image.png` (1200×630), `robots.txt` e `sitemap.xml`. |
 
 As ilustrações do painel e dos recursos são representações conceituais com dados de exemplo, identificadas como tal no texto — não são capturas de tela do aplicativo.
 
 ## Publicação na Vercel
 
-1. Importe o repositório GitHub `theeussx/NexusBridge` em um projeto da Vercel.
-2. Mantenha o campo **Root Directory** na raiz do repositório (`.`) para que a Vercel encontre o `vercel.json`.
-3. Use a branch `main` como **Production Branch** e faça o deploy.
-
-O `vercel.json` seleciona o preset **Other**, pula a instalação de dependências e o build, e publica `site/` na raiz da URL. A integração com o GitHub publica as novas alterações da `main` automaticamente.
+O `vercel.json` da raiz já está configurado (framework Astro): instala com `npm --prefix site install`, compila com `npm --prefix site run build` e publica `site/dist`. Basta importar o repositório GitHub `theeussx/NexusBridge` mantendo o **Root Directory** na raiz (`.`) e a branch `main` como **Production Branch**; a integração com o GitHub publica as alterações automaticamente.
 
 ## Pendências ao definir o domínio público
 
-1. Descomentar e ajustar a canonical em `index.html` (marcada com `TODO`).
-2. Trocar `SEU-DOMINIO` em `sitemap.xml` pelo domínio público e descomentar a linha `Sitemap:` em `robots.txt`.
-3. Se o domínio for diferente da hospedagem padrão, tornar `og:image`/`twitter:image` absolutos com a URL pública final.
+1. Preencher `siteUrl` em `src/config/site.ts` (ativa canonical/og:url automaticamente).
+2. Trocar `SEU-DOMINIO` em `public/sitemap.xml` pelo domínio final e descomentar a linha `Sitemap:` em `public/robots.txt`.
 
-Inter e Space Grotesk são distribuídas sob a SIL Open Font License. Os avisos acompanham as fontes em `assets/`.
+Inter e Space Grotesk são distribuídas sob a SIL Open Font License. Os avisos acompanham as fontes em `public/assets/`.
+
+> Nota de ambiente: `@astrojs/check` (diagnóstico de templates `.astro`) apresenta incompatibilidade com a versão do compilador resolvida neste ambiente; o script `check` usa `tsc --noEmit`, que valida todos os arquivos TypeScript do projeto. O build de produção (`astro build`) valida os templates na geração.

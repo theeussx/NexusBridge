@@ -1,0 +1,123 @@
+---
+import { Camera, Mic, Monitor, Terminal, Usb } from "lucide-astro";
+import SectionHeading from "./SectionHeading.astro";
+import ItemIcon from "./ItemIcon.astro";
+import type { IconKey } from "../data/content";
+
+const points: { icon: IconKey; title: string; text: string }[] = [
+  { icon: "usb", title: "Dispositivo por USB", text: "Detectar USB, seleção do aparelho e estado da conexão ADB." },
+  { icon: "screen", title: "Sessão de tela", text: "Espelhamento ou monitor virtual, com áudio do PC negociável." },
+  { icon: "camera", title: "Câmera e microfone sob demanda", text: "Começam desligados. Ative a lente ou o microfone quando precisar." },
+  { icon: "terminal", title: "Diagnóstico integrado", text: "Encaminhamentos, sessões e registro de atividade para investigar falhas." },
+];
+---
+<section class="border-y border-line bg-deep py-[clamp(64px,9vw,112px)]" aria-labelledby="dashboard-title">
+  <div class="wrap grid items-center gap-9 min-[900px]:grid-cols-[0.62fr_1.38fr] min-[900px]:gap-[clamp(32px,4.5vw,64px)]">
+    <div>
+      <SectionHeading eyebrow="Aplicativo Windows" title="Controle tudo em um único lugar." titleId="dashboard-title" class="mb-2">
+        <p class="mt-3.5 text-sec">
+          No painel do Nexus Bridge, selecione o Android, inicie a sessão de tela e acompanhe o estado da câmera, do microfone e do USB.
+        </p>
+      </SectionHeading>
+      <ul class="max-w-[470px] list-none">
+        {
+          points.map((point) => (
+            <li class="flex items-start gap-[13px] border-b border-line py-[13px]">
+              <ItemIcon name={point.icon} class="mt-[3px] size-5 shrink-0 text-acc" />
+              <span>
+                <strong class="block text-[0.94rem]">{point.title}</strong>
+                <small class="mt-px block text-[0.81rem] text-sec">{point.text}</small>
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <figure class="min-w-0" data-reveal>
+      <div
+        class="desktop-window"
+        role="img"
+        aria-label="Representação do painel Nexus Bridge: dispositivo Android conectado por USB, sessão de tela em espelhamento com áudio negociado, câmera inativa, microfone ativo com medidor de nível e registro de diagnóstico."
+      >
+        <div class="window-bar" aria-hidden="true">
+          <span class="window-brand">
+            <img src="/assets/nexus-bridge.png" alt="" width="19" height="19" />Nexus Bridge
+          </span>
+          <span class="window-controls"><span>−</span><span>□</span><span>×</span></span>
+        </div>
+        <div class="window-body" aria-hidden="true">
+          <div class="window-heading flex flex-wrap items-center justify-between gap-2.5">
+            <div>
+              <strong class="block font-display text-[clamp(1.3rem,2.2vw,1.75rem)] leading-[1.13] tracking-[-0.04em]">Nexus Bridge</strong>
+              <small>Tela, câmera e microfone do Android</small>
+            </div>
+            <span class="mock-status success">Transmitindo</span>
+          </div>
+
+          <div class="mock-surface">
+            <div class="mock-row">
+              <div>
+                <strong class="inline-flex items-center gap-1.5"><Usb class="size-3.5 text-acc" />Dispositivo Android (USB)</strong>
+                <span class="mock-select">Android · USB confirmado <span>⌄</span></span>
+                <small>ADB autorizado</small>
+              </div>
+              <div class="mock-buttons">
+                <span>Detectar USB</span><span class="mock-primary">Conectar</span><span class="mock-disabled">Desconectar</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mock-surface mock-featured">
+            <div class="mock-row">
+              <div>
+                <strong class="inline-flex items-center gap-1.5"><Monitor class="size-3.5 text-acc2" />Tela do PC</strong>
+                <small>Espelhamento · Áudio negociado</small>
+                <small>Cliente Android respondeu. O motor configurou o vídeo.</small>
+              </div>
+              <span class="mock-status info">Espelhamento</span>
+            </div>
+            <div class="mock-controls">
+              <span class="mock-check"><span class="mock-box">✓</span>Áudio do PC para o Android</span>
+              <span class="mock-primary">Iniciar tela</span><span>Parar tela</span>
+            </div>
+            <p class="mock-expander">Configurações de vídeo <span>▸</span></p>
+          </div>
+
+          <div class="mock-capture">
+            <div class="mock-surface">
+              <div class="mock-row">
+                <strong class="inline-flex items-center gap-1.5"><Camera class="size-3.5 text-acc3" />Câmera do Android</strong>
+                <span class="mock-status">Inativa</span>
+              </div>
+              <small>Filtro DirectShow sem saída ativa</small>
+              <span class="mock-select">Lente traseira <span>⌄</span></span>
+              <div class="mock-buttons"><span>Ativar câmera</span><span class="mock-disabled">Desativar</span></div>
+            </div>
+            <div class="mock-surface">
+              <div class="mock-row">
+                <strong class="inline-flex items-center gap-1.5"><Mic class="size-3.5 text-suc" />Microfone do Android</strong>
+                <span class="mock-status success">Ativo</span>
+              </div>
+              <small>CABLE Input aberto</small>
+              <div class="mock-meter-line"><span class="mock-meter"></span><span>−18 dB</span></div>
+              <div class="mock-gain">Ganho 100%<span class="mock-slider"><i></i></span></div>
+              <div class="mock-buttons"><span class="mock-disabled">Ativar microfone</span><span>Desativar</span></div>
+            </div>
+          </div>
+
+          <div class="mock-surface mock-log">
+            <strong class="inline-flex items-center gap-1.5"><Terminal class="size-3.5 text-acc" />Diagnóstico e registro de atividade</strong>
+            <p class="mock-log-status">Encaminhamento USB ativo · Sockets scrcpy conectados</p>
+            <div><time>14:03:10</time><span>Dispositivo USB detectado</span></div>
+            <div><time>14:03:11</time><span>Conexão ADB autorizada</span></div>
+            <div><time>14:03:15</time><span>Microfone: CABLE Input aberto</span></div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="mt-2.5 text-[0.76rem] text-mut">
+        Representação do painel Windows com dados de exemplo. Não é uma captura de tela do aplicativo.
+      </figcaption>
+    </figure>
+  </div>
+</section>

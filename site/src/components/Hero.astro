@@ -1,0 +1,72 @@
+---
+import { ArrowRight, Download } from "lucide-astro";
+import ItemIcon from "./ItemIcon.astro";
+import { SITE } from "../config/site";
+import type { Accent, IconKey } from "../data/content";
+
+const labels: { accent: Accent; icon: IconKey; label: string }[] = [
+  { accent: "screen", icon: "screen", label: "Tela" },
+  { accent: "extend", icon: "extend", label: "Monitor estendido" },
+  { accent: "camera", icon: "camera", label: "Câmera" },
+  { accent: "mic", icon: "mic", label: "Microfone" },
+];
+---
+<section
+  class="relative overflow-clip bg-[radial-gradient(ellipse_62%_55%_at_72%_38%,rgb(29_79_168/0.22),transparent_68%),radial-gradient(ellipse_45%_40%_at_12%_8%,rgb(36_200_232/0.07),transparent_70%)] pt-[clamp(40px,6vw,84px)]"
+  aria-labelledby="hero-title"
+>
+  <div class="wrap grid items-center gap-[34px] min-[900px]:grid-cols-[0.92fr_1.08fr] min-[900px]:gap-[clamp(28px,4vw,56px)]">
+    <div class="hero-copy relative z-[1]">
+      <a class="version-link" href={SITE.releaseUrl}>
+        <span class="status-dot"></span><span>{SITE.version}</span>
+        <ArrowRight class="size-3.5 rotate-[-45deg]" aria-hidden="true" />
+      </a>
+      <h1 id="hero-title" class="my-5 text-[clamp(2.35rem,6.4vw,4.4rem)] leading-[1.04]">
+        Transforme seu Android em uma <span class="block text-link">extensão do Windows.</span>
+      </h1>
+      <p class="max-w-[520px] text-[clamp(1rem,1.6vw,1.17rem)] leading-[1.65] text-sec">
+        Use seu celular como tela, monitor estendido, câmera e microfone — conectado ao PC por USB e controlado por um único painel.
+      </p>
+      <div class="mt-7 flex flex-wrap gap-2.5">
+        <a class="btn btn-primary max-[430px]:px-[13px] max-[430px]:text-[0.85rem]" href={SITE.downloadWindowsUrl}>
+          <Download class="size-[1.15em]" aria-hidden="true" /><span>Baixar a prévia</span>
+        </a>
+        <a class="btn btn-secondary max-[430px]:px-[13px] max-[430px]:text-[0.85rem]" href="#instalacao">
+          <span>Ver como instalar</span><ArrowRight class="size-[1.15em]" aria-hidden="true" />
+        </a>
+      </div>
+      <p class="mt-[18px] max-w-[460px] text-[0.86rem] text-mut">
+        Software local para Windows. A conexão com o Android é feita por cabo USB de dados, sem conta e sem nuvem.
+      </p>
+    </div>
+    <figure class="hero-figure">
+      <img
+        src="/assets/bridge.svg"
+        width="640"
+        height="470"
+        alt="Computador Windows com o painel Nexus Bridge aberto, ligado por um cabo USB de dados a um telefone Android que mostra a tela do PC espelhada. Quatro fluxos saem do telefone: tela, monitor estendido, câmera e microfone."
+        fetchpriority="high"
+      />
+      <figcaption>
+        <ul class="hero-labels">
+          {
+            labels.map((item) => (
+              <li class={item.accent}>
+                <ItemIcon name={item.icon} class="size-[1.05rem]" />
+                <span>{item.label}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </figcaption>
+    </figure>
+  </div>
+  <div class="wrap">
+    <ul class="spec-rail mt-[clamp(36px,5vw,64px)]" aria-label="Requisitos gerais e versão">
+      <li><ItemIcon name="windows" class="size-[1.05rem]" /><span>Windows x64</span></li>
+      <li><ItemIcon name="android" class="size-[1.05rem]" /><span>Android 7.1+ para tela</span></li>
+      <li><ItemIcon name="usb" class="size-[1.05rem]" /><span>Conexão USB</span></li>
+      <li><span class="status-dot"></span><span>Prévia técnica</span></li>
+    </ul>
+  </div>
+</section>

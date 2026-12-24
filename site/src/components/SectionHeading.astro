@@ -1,0 +1,15 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  titleId?: string;
+  /** Classe extra no <header> (ex.: mb menor na compatibilidade). */
+  class?: string;
+}
+const { eyebrow, title, titleId, class: cls } = Astro.props;
+---
+<header class:list={["max-w-[720px]", cls ?? "mb-[clamp(28px,4.5vw,48px)]"]}>
+  {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+  <h2 id={titleId}>{title}</h2>
+  <slot />
+</header>

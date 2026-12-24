@@ -1,0 +1,49 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import Overview from "../components/Overview.astro";
+import FeatureSection from "../components/FeatureSection.astro";
+import SoftwarePreview from "../components/SoftwarePreview.astro";
+import ConnectionFlow from "../components/ConnectionFlow.astro";
+import InstallationSteps from "../components/InstallationSteps.astro";
+import SetupTabs from "../components/SetupTabs.astro";
+import CompatibilityTable from "../components/CompatibilityTable.astro";
+import DownloadSection from "../components/DownloadSection.astro";
+import PreviewNotice from "../components/PreviewNotice.astro";
+import DocsSection from "../components/DocsSection.astro";
+import FinalCta from "../components/FinalCta.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import { Volume2 } from "lucide-astro";
+import { FEATURES } from "../data/content";
+---
+<BaseLayout>
+  <Hero />
+  <Overview />
+
+  <section id="recursos" class="wrap py-[clamp(64px,9vw,112px)]" aria-labelledby="features-title">
+    <SectionHeading eyebrow="Recursos" title="Um telefone, quatro possibilidades." titleId="features-title">
+      <p class="mt-3.5 text-sec">
+        Cada recurso é apresentado com seus requisitos. Alguns dependem de drivers e componentes externos, configurados uma única vez no Windows.
+      </p>
+    </SectionHeading>
+
+    {FEATURES.map((feature) => <FeatureSection feature={feature} />)}
+
+    <aside class="audio-note">
+      <Volume2 class="size-5" aria-hidden="true" />
+      <p>
+        <strong>Áudio do PC para o Android.</strong> Na sessão de tela, habilite a opção de áudio no painel. A reprodução no telefone depende da negociação de áudio com o cliente Android.
+      </p>
+    </aside>
+  </section>
+
+  <SoftwarePreview />
+  <ConnectionFlow />
+  <InstallationSteps />
+  <SetupTabs />
+  <CompatibilityTable />
+  <DownloadSection />
+  <PreviewNotice />
+  <DocsSection />
+  <FinalCta />
+</BaseLayout>
