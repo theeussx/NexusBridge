@@ -37,7 +37,8 @@ try {
 
 & $DotNet publish (Join-Path $repository 'src/NexusBridge.Desktop/NexusBridge.Desktop.csproj') `
     -c Release -r win-x64 --self-contained true -p:DebugType=None -p:DebugSymbols=false `
-    "-p:PathMap=$repository=/nexusbridge" --artifacts-path (Join-Path $work 'dotnet') -o $desktop | Out-Host
+    -p:MSBuildEnableWorkloadResolver=false "-p:PathMap=$repository=/nexusbridge" `
+    --artifacts-path (Join-Path $work 'dotnet') -o $desktop | Out-Host
 if ($LASTEXITCODE) { throw "Falha no publish do Windows. Cópia preservada em $work." }
 
 # Review the extracted package before copying it to the requested destination.

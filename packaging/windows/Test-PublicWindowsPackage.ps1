@@ -6,6 +6,13 @@ param(
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path -LiteralPath $PackageDirectory).Path
 $prefixes = @($PrivatePath | Where-Object { $_ } | ForEach-Object { $_.TrimEnd('\', '/').Replace('/', '\') })
+foreach ($worker in 'display', 'capture') {
+    $inventory = Join-Path $root "workers/$worker/licenses/cargo-dependencies.tsv"
+    $packages = @(Import-Csv -LiteralPath $inventory -Delimiter "`t")
+    if (-not $packages.Count -or ($packages | Where-Object { $_.'Notice included' -ne 'True' })) {
+        throw "Inventário incompleto de avisos Cargo no motor $worker."
+    }
+}
 $violations = @(foreach ($file in Get-ChildItem -LiteralPath $root -File -Recurse) {
     $relative = [IO.Path]::GetRelativePath($root, $file.FullName)
     if ($file.Extension -in '.pdb', '.jks', '.keystore', '.pfx', '.p12' -or $file.Name -eq 'NexusCamera.dll') {

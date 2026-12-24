@@ -59,7 +59,7 @@ foreach ($name in $captureRequired) {
 Copy-Item -LiteralPath (Join-Path $repository 'workers/plugcam/Manage-NexusCamera.ps1') -Destination $captureTarget
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Comece-aqui.html') -Destination $package
 Copy-Item -LiteralPath (Join-Path $repository 'src/NexusBridge.Desktop/Assets/NexusBridge.png') -Destination (Join-Path $package 'NexusBridge.png')
-Copy-Item -LiteralPath (Join-Path $repository 'THIRD_PARTY_NOTICES.md') -Destination $package
+Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Licencas.txt') -Destination $package
 $license = Join-Path $repository 'LICENSE'
 if (Test-Path -LiteralPath $license -PathType Leaf) { Copy-Item -LiteralPath $license -Destination $package }
 

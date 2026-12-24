@@ -9,6 +9,8 @@ O Nexus Bridge usa um cabo USB de dados para conectar um telefone Android ao Win
 3. Instale e abra o cliente Android. Se o Use That Screen original estiver rodando no telefone, encerre o serviço dele antes de abrir o Nexus. [Cliente Android](ANDROID_CLIENT_SETUP.md)
 4. Conecte o USB, autorize a depuração no telefone, clique em **Detectar USB** no PC e depois em **Conectar**. Clique em **Iniciar tela**. Compare e confirme os códigos nos dois dispositivos se o pareamento solicitar.
 
+Na prévia privada, o APK Android traz `debug` no nome e é destinado a testes. O ZIP do Windows fornece `NexusBridge.exe` e os arquivos necessários para executá-lo.
+
 No Android, escolha **Configurações → Tela → Ajuste da imagem**. **Mostrar a imagem inteira** preserva todo o quadro, **Preencher a tela** evita as bordas recortando as extremidades e **Esticar sem cortar** adapta o quadro à tela alterando as proporções.
 
 ## Estender a área de trabalho

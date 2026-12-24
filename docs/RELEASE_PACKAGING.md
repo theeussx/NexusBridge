@@ -6,7 +6,7 @@ O Windows 0.3.2 funciona com o APK 0.3.1, gerado a partir do commit fixado. O em
 
 ## Windows x64
 
-O candidato à publicação usa um build sem símbolos de depuração, remapeia caminhos da máquina e verifica a árvore do pacote antes de copiar o ZIP para o destino. Execute a partir de um ambiente PowerShell com .NET, Cargo MSVC, linker e Windows SDK disponíveis.
+O candidato à publicação usa um build sem símbolos de depuração, remapeia caminhos da máquina e verifica a árvore do pacote antes de copiar o ZIP para o destino. Execute a partir de um ambiente PowerShell 7 com .NET, Cargo MSVC, linker e Windows SDK disponíveis.
 
 ```powershell
 & .\packaging\windows\Build-PublicPreview.ps1 -DisplayUpstream .\usethatscreen `
@@ -18,13 +18,13 @@ Para montar a partir de binários que já foram produzidos e verificados, use o 
 ```powershell
 dotnet publish src/NexusBridge.Desktop -c Release -r win-x64 --self-contained true
 $display = & .\workers\usethatscreen\Build-DisplayCli.ps1 -Upstream .\usethatscreen
-$capture = & .\workers\plugcam\Build-Capture.ps1 -Upstream .\plugcam -Test
+$capture = & .\workers\plugcam\Build-Capture.ps1 -Upstream .\plugcam -Test -SkipCameraFilter
 $publish = '.\src\NexusBridge.Desktop\bin\Release\net10.0-windows10.0.19041.0\win-x64\publish'
 & .\packaging\windows\Build-WindowsPackage.ps1 -DesktopPublish $publish `
     -DisplayCli $display -CaptureArtifacts $capture -OutputDirectory '.\artifacts\preview' -OmitCameraFilter
 ```
 
-O ZIP candidato público reúne o executável, o runtime .NET, os dois motores e os avisos disponíveis. `-OmitCameraFilter` exclui a DLL DirectShow e gera `NexusBridge-Windows-x64-preview.zip`. Para um build de laboratório com a DLL gerada localmente, omita esse parâmetro. Extraia o ZIP antes de executar. O [guia de início](../packaging/windows/Comece-aqui.html) acompanha o pacote e indica os pré-requisitos oficiais por função.
+O ZIP candidato público reúne o executável, o runtime .NET, os dois motores e os avisos disponíveis. `-OmitCameraFilter` exclui a DLL DirectShow e gera `NexusBridge-Windows-x64-preview.zip`. Para um pacote de laboratório com a DLL, compile a captura sem `-SkipCameraFilter` e empacote sem `-OmitCameraFilter`. Extraia o ZIP antes de executar. O [guia de início](../packaging/windows/Comece-aqui.html) acompanha o pacote e indica os pré-requisitos oficiais por função.
 
 ## Android
 
