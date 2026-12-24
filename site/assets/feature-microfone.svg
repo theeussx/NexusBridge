@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" fill="none" aria-hidden="true">
+  <defs>
+    <pattern id="d" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#5f82bc" fill-opacity=".16"/></pattern>
+  </defs>
+  <rect width="600" height="380" fill="url(#d)" opacity=".55"/>
+  <!-- phone -->
+  <rect x="44" y="70" width="116" height="220" rx="18" fill="#050a14" stroke="#2e7d68" stroke-width="1.4"/>
+  <rect x="52" y="78" width="100" height="204" rx="12" fill="#0a1f1a"/>
+  <g stroke="#3ecf9b" stroke-width="2.4" stroke-linecap="round" fill="none">
+    <rect x="92" y="116" width="20" height="36" rx="10"/>
+    <path d="M82 140v4a20 20 0 0 0 40 0v-4m-20 24v16m-10 10h20"/>
+  </g>
+  <circle cx="102" cy="92" r="2.6" fill="#050a14" stroke="#2e7d68" stroke-width=".8"/>
+  <path d="M90 262h24" stroke="#9fe8cf" stroke-width="1.8" stroke-linecap="round" opacity=".8"/>
+  <text x="44" y="320" font-family="Consolas, monospace" font-size="11" letter-spacing="1.1" fill="#8fdcc0">ANDROID 11+</text>
+  <!-- sound waves phone -> cable -->
+  <g fill="#3ecf9b">
+    <rect x="172" y="150" width="4" height="18" rx="2"/><rect x="182" y="140" width="4" height="38" rx="2"/><rect x="192" y="156" width="4" height="6" rx="2" opacity=".55"/><rect x="202" y="146" width="4" height="26" rx="2" opacity=".8"/>
+  </g>
+  <path d="M214 159h14" stroke="#3ecf9b" stroke-width="2" stroke-dasharray="4 5"/>
+  <path d="M224 153l8 6-8 6z" fill="#3ecf9b"/>
+  <!-- VB-CABLE node -->
+  <rect x="240" y="122" width="132" height="74" rx="10" fill="#0a2420" stroke="#2e7d68" stroke-width="1.3"/>
+  <rect x="240" y="122" width="132" height="26" rx="10" fill="#0f352d"/>
+  <rect x="240" y="136" width="132" height="12" fill="#0f352d"/>
+  <text x="306" y="139" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#c9f2e2">VB-CABLE</text>
+  <text x="306" y="166" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" fill="#7fd8bb">CABLE INPUT → OUTPUT</text>
+  <text x="306" y="184" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#6fae99">driver instalado à parte</text>
+  <path d="M380 159h16" stroke="#3ecf9b" stroke-width="2" stroke-dasharray="4 5"/>
+  <path d="M392 153l8 6-8 6z" fill="#3ecf9b"/>
+  <!-- app window -->
+  <rect x="408" y="92" width="164" height="178" rx="10" fill="#050a14" stroke="#2e7d68" stroke-width="1.4"/>
+  <rect x="408" y="92" width="164" height="24" rx="10" fill="#0f352d"/>
+  <rect x="408" y="104" width="164" height="12" fill="#0f352d"/>
+  <circle cx="424" cy="104" r="3.4" fill="#3ecf9b"/>
+  <text x="434" y="108" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#dff7ee">Aplicativo</text>
+  <g stroke="#3ecf9b" stroke-width="2.4" stroke-linecap="round" fill="none">
+    <path d="M472 150v-10a10 10 0 0 1 20 0v10m-10 12v14m-8 8h16"/>
+  </g>
+  <rect x="428" y="196" width="124" height="10" rx="5" fill="#12332c"/>
+  <rect x="428" y="196" width="76" height="10" rx="5" fill="#3ecf9b"/>
+  <g fill="#3ecf9b" opacity=".85">
+    <rect x="430" y="220" width="4" height="10" rx="2"/><rect x="440" y="214" width="4" height="16" rx="2"/><rect x="450" y="224" width="4" height="6" rx="2"/><rect x="460" y="218" width="4" height="12" rx="2"/><rect x="470" y="212" width="4" height="18" rx="2"/><rect x="480" y="222" width="4" height="8" rx="2"/>
+  </g>
+  <text x="514" y="234" text-anchor="end" font-family="Inter, sans-serif" font-size="9.5" fill="#8fdcc0">CABLE Output</text>
+  <text x="408" y="300" font-family="Consolas, monospace" font-size="11" letter-spacing="1.1" fill="#8fdcc0">SELECIONE NO APP DE ÁUDIO</text>
+</svg>

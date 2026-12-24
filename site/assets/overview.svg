@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" fill="none" aria-hidden="true">
+  <defs>
+    <pattern id="d" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#5f82bc" fill-opacity=".15"/></pattern>
+  </defs>
+  <rect width="600" height="400" fill="url(#d)" opacity=".5"/>
+  <!-- Windows panel -->
+  <rect x="28" y="56" width="228" height="288" rx="12" fill="#050a14" stroke="#4a648c" stroke-width="1.4"/>
+  <rect x="28" y="56" width="228" height="34" rx="12" fill="#0d1a2e"/>
+  <rect x="28" y="76" width="228" height="14" fill="#0d1a2e"/>
+  <text x="44" y="78" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#e6eefc">Windows</text>
+  <text x="242" y="78" text-anchor="end" font-family="Consolas, monospace" font-size="9.5" fill="#7e97ba">NEXUS BRIDGE</text>
+  <g font-family="Inter, sans-serif" font-size="11.5">
+    <rect x="44" y="106" width="196" height="40" rx="7" fill="#101f38" stroke="#274066"/>
+    <circle cx="60" cy="126" r="3.4" fill="#3ecf9b"/>
+    <text x="72" y="130" fill="#dbe7fa">Dispositivo USB</text>
+    <rect x="44" y="154" width="196" height="40" rx="7" fill="#12294d" stroke="#2f5b9d"/>
+    <circle cx="60" cy="174" r="3.4" fill="#3987ff"/>
+    <text x="72" y="178" fill="#dbe7fa">Tela do PC</text>
+    <rect x="44" y="202" width="196" height="40" rx="7" fill="#101f38" stroke="#274066"/>
+    <circle cx="60" cy="222" r="3.4" fill="#8174ff"/>
+    <text x="72" y="226" fill="#dbe7fa">Câmera do Android</text>
+    <rect x="44" y="250" width="196" height="40" rx="7" fill="#101f38" stroke="#274066"/>
+    <circle cx="60" cy="270" r="3.4" fill="#3ecf9b"/>
+    <text x="72" y="274" fill="#dbe7fa">Microfone do Android</text>
+    <rect x="44" y="298" width="196" height="32" rx="7" fill="#0a1424" stroke="#22334e"/>
+    <text x="60" y="318" font-family="Consolas, monospace" font-size="9.5" fill="#8fa6c6">Diagnóstico e log</text>
+  </g>
+  <!-- arrows -->
+  <path d="M264 140h84" stroke="#3987ff" stroke-width="2"/>
+  <path d="M342 133l10 7-10 7z" fill="#3987ff"/>
+  <text x="306" y="128" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" fill="#9db9e8">TELA · ÁUDIO DO PC</text>
+  <path d="M352 248h-84" stroke="#24c8e8" stroke-width="2"/>
+  <path d="M274 241l-10 7 10 7z" fill="#24c8e8"/>
+  <text x="306" y="274" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" fill="#8fd8ec">CÂMERA · MICROFONE</text>
+  <!-- USB link -->
+  <path d="M306 158v64" stroke="#315789" stroke-width="2" stroke-dasharray="4 5"/>
+  <rect x="272" y="178" width="68" height="24" rx="6" fill="#0e1a30" stroke="#315789"/>
+  <circle cx="285" cy="190" r="2.8" fill="#79caff"/>
+  <text x="292" y="194" font-family="Consolas, monospace" font-size="10" fill="#abd5ff">USB</text>
+  <!-- Android phone -->
+  <rect x="368" y="66" width="168" height="268" rx="20" fill="#050a14" stroke="#4a648c" stroke-width="1.4"/>
+  <rect x="376" y="74" width="152" height="252" rx="14" fill="#0a1424"/>
+  <rect x="376" y="74" width="152" height="30" fill="#0d1a2e"/>
+  <text x="392" y="93" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#dbe7fa">Cliente Android</text>
+  <circle cx="500" cy="89" r="3" fill="#3ecf9b"/>
+  <rect x="390" y="118" width="124" height="52" rx="7" fill="#12294d" stroke="#2f5b9d"/>
+  <text x="402" y="136" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#eaf2ff">Tela do PC</text>
+  <rect x="402" y="144" width="92" height="6" rx="3" fill="#2c4a76"/>
+  <rect x="402" y="154" width="64" height="6" rx="3" fill="#24406a"/>
+  <rect x="390" y="182" width="124" height="42" rx="7" fill="#101f38" stroke="#274066"/>
+  <circle cx="406" cy="203" r="6" fill="none" stroke="#8174ff" stroke-width="1.8"/>
+  <circle cx="406" cy="203" r="2.4" fill="#8174ff"/>
+  <text x="420" y="207" font-family="Inter, sans-serif" font-size="11" fill="#b9cdea">Câmera frontal / traseira</text>
+  <rect x="390" y="236" width="124" height="42" rx="7" fill="#101f38" stroke="#274066"/>
+  <text x="406" y="261" font-family="Inter, sans-serif" font-size="11" fill="#b9cdea">Microfone</text>
+  <g fill="#3ecf9b"><rect x="462" y="248" width="3.4" height="10" rx="1.7"/><rect x="469" y="244" width="3.4" height="18" rx="1.7"/><rect x="476" y="250" width="3.4" height="8" rx="1.7"/><rect x="483" y="246" width="3.4" height="14" rx="1.7"/></g>
+  <rect x="390" y="290" width="124" height="24" rx="6" fill="#0d1a2e"/>
+  <text x="452" y="305" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" fill="#8fa6c6">CLIENTE ABERTO NO APARELHO</text>
+  <circle cx="452" cy="84" r="2.6" fill="#050a14" stroke="#4b6396" stroke-width=".7"/>
+  <text x="452" y="368" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" letter-spacing="1.1" fill="#8fb4e8">ANDROID POR USB</text>
+</svg>

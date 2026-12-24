@@ -1,7 +1,28 @@
+/* Aplica a configuração central (site-config.js): URLs de download
+   e versão exibida. Sem este script, os hrefs padrão do HTML
+   apontam para a página da release no GitHub. */
+const siteConfig = window.NEXUS_SITE_CONFIG;
+if (siteConfig) {
+  const linkMap = {
+    "download-windows": siteConfig.downloadWindowsUrl,
+    "download-android": siteConfig.downloadAndroidUrl,
+    "release": siteConfig.releaseTagUrl,
+    "sha256-windows": siteConfig.sha256WindowsUrl,
+    "sha256-android": siteConfig.sha256AndroidUrl
+  };
+  document.querySelectorAll("[data-link]").forEach((el) => {
+    const url = linkMap[el.dataset.link];
+    if (url) el.href = url;
+  });
+  document.querySelectorAll("[data-version]").forEach((el) => {
+    el.textContent = siteConfig.version;
+  });
+}
+
 const header = document.querySelector(".site-header");
 const menu = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".site-nav");
-const mobile = matchMedia("(max-width: 859px)");
+const mobile = matchMedia("(max-width: 899px)");
 const navItems = [...nav.querySelectorAll('a[href^="#"]')].map((link) => ({
   link,
   section: document.getElementById(link.hash.slice(1)),
